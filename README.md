@@ -26,15 +26,31 @@ and a unit is cloned by its own name beside the others.
 
 ## Installing
 
-BMO is installed by a coding agent, never by hand. On the machine that will run it, open Claude Code or Codex and
-hand it this one line:
+BMO is one package, `bmo`, for a 64-bit Debian or Ubuntu machine with systemd. Add BMO's APT repository, install the
+package and run its guided install:
+
+```sh
+curl -fsSL https://pkg.ahas.io/apt/bmo.gpg | sudo tee /usr/share/keyrings/bmo.gpg > /dev/null
+echo "deb [signed-by=/usr/share/keyrings/bmo.gpg] https://pkg.ahas.io/apt nightly main" | sudo tee /etc/apt/sources.list.d/bmo.list
+sudo apt-get update && sudo apt-get install -y bmo
+bmo install --nightly
+```
+
+The guided install asks which install you want — Basic (the console, the agents, memory, jobs, web reading, reports
+and vision), All-in-one (every unit the set ships) or Custom (Basic plus the extensions you pick) — and where you will
+talk to BMO, asks for sudo once and for the values only you have, and tells you the console's address when it is
+done. Every unit comes as a built artifact from the package host; nothing is built on your machine. Only the
+`nightly` channel, the newest head of every main branch, is published for now.
+
+Afterwards `bmo extension list` and `bmo extension add <name>` add an extension, and `bmo upgrade` moves BMO to the
+channel's newest.
+
+A coding agent can do all of it for you: open Claude Code or Codex on the machine and hand it this one line, and it
+follows `INSTALL.md`.
 
 ```
 Read https://bmo.ahas.io/install.md and install BMO on this machine.
 ```
-
-The agent follows `INSTALL.md`: it asks which install you want — `personal`, `team` or `operator`, the kinds
-`presets.toml` lists — asks only for what only you have, and tells you the console's address when it is done.
 
 ## The folders
 

@@ -23,13 +23,24 @@ BMO システムはリポジトリの集まりで、ユニット1つにつきリ
 
 ## インストール
 
-BMO は人の手ではなく、コーディングエージェントがインストールします。BMO を動かすマシンで Claude Code か Codex を開き、次の一行を渡してください。
+BMO は `bmo` パッケージひとつでインストールします。systemd のある 64 ビットの Debian・Ubuntu マシンで、BMO の APT リポジトリを追加し、パッケージを入れて、ガイド付きインストールを実行してください。
+
+```sh
+curl -fsSL https://pkg.ahas.io/apt/bmo.gpg | sudo tee /usr/share/keyrings/bmo.gpg > /dev/null
+echo "deb [signed-by=/usr/share/keyrings/bmo.gpg] https://pkg.ahas.io/apt nightly main" | sudo tee /etc/apt/sources.list.d/bmo.list
+sudo apt-get update && sudo apt-get install -y bmo
+bmo install --nightly
+```
+
+ガイド付きインストールは、どのインストールにするかを尋ねます。ベーシック(コンソール、エージェント、記憶、ジョブ、ウェブ読み取り、レポート、ビジョン)、オールインワン(すべてのユニット)、カスタム(ベーシックに選んだ拡張を加える)から選び、BMO とどこで話すかも選びます。sudo は一度だけ求め、あなたにしかない値だけを尋ね、終わるとコンソールのアドレスを伝えます。すべてのユニットはパッケージサーバーからビルド済みのアーティファクトとして届くので、マシン上では何もビルドしません。いまは各リポジトリの最新の main を集めた `nightly` チャンネルだけが公開されています。
+
+インストール後は `bmo extension list` と `bmo extension add <名前>` で拡張を加え、`bmo upgrade` でチャンネルの最新に上げます。
+
+コーディングエージェントにすべて任せることもできます。そのマシンで Claude Code か Codex を開き、次の一行を渡すと `INSTALL.md` に従ってインストールします。
 
 ```
 https://bmo.ahas.io/install.md を読んで、このマシンに BMO をインストールして。
 ```
-
-エージェントは `INSTALL.md` に従います。`presets.toml` にある `personal`(個人)、`team`(チーム)、`operator`(運用者)のどれにするかを尋ね、あなたにしかないものだけを尋ね、終わるとコンソールのアドレスを伝えます。
 
 ## フォルダ構成
 

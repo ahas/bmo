@@ -4,6 +4,11 @@ This runbook is for a coding agent (Claude Code, Codex or another) installing BM
 person hands you one line, "Read https://bmo.ahas.io/install.md and install BMO on this machine", and you carry out
 everything below yourself. Read it whole before the first command.
 
+BMO is installed from its package: the `bmo` package from BMO's APT repository, whose guided install lays the chosen
+install down from the package host's channel, every repository as a built artifact, with nothing cloned or built on
+this machine (bmo-testbed's `docs/artifacts.md`). The channel is `nightly`, the newest head of every main branch: no
+stable release is published yet.
+
 ## How you work
 
 - **You run every command.** Never ask the person to run a command, edit a file or follow steps. Ask them only for
@@ -22,16 +27,16 @@ everything below yourself. Read it whole before the first command.
 
 ## 1. Ask which install
 
-Ask the person one question, offering the three presets in one line each, in their language:
+Ask the person one question, offering the three installs in one line each, in their language:
 
-| Preset | For |
+| Install | For |
 |---|---|
-| `personal` | One person and their own BMO: the console, memory, coding agents, one chat service, documents, notes, calendar, files, mail and remote desktop. No organisations, no customers' voice, no face, nothing that needs a GPU |
-| `team` | Personal, plus companies, organisation units, members and room permissions, code review and research |
-| `operator` | Everything public: the customers' voice, BMO's face, voice and vision on GPU nodes, GPU card sharing, the node monitor, the video store and the remote machine hub. Needs GPU machines, a domain and a reverse proxy |
+| Basic | The core of one person's BMO: the console, the agents, memory, jobs, web reading, reports and vision |
+| All-in-one | Everything public: every unit the set ships, both chat services and the machines' and cards' units. Offered only once the channel carries every unit it names; the guided install says where it does not yet |
+| Custom | Basic, plus the extensions the person picks, such as `bmo-research`, `bmo-note` or `bmo-calendar` |
 
-For `personal` and `team`, ask in the same message which chat service they will talk to BMO through besides the
-web console: Telegram (`bmo-telegram`) or Discord (`bmo-discord`). `operator` installs both.
+For Basic and Custom, ask in the same message where they will talk to BMO: the web console only, Telegram
+(`bmo-telegram`) or Discord (`bmo-discord`). All-in-one installs both.
 
 Note the person's language: BMO answers them in it (the receiver's `receiver.language` input below).
 
@@ -42,132 +47,90 @@ Run each check; what to do where it fails stands beside it.
 | Check | Command | Where it fails |
 |---|---|---|
 | Linux | `uname -s` | BMO runs on Linux. Tell the person this machine cannot host it |
-| systemd | `test -d /run/systemd/system` | Without systemd the set runs under the testbed's supervisor: follow 「A machine without systemd」 below |
-| A Debian or Ubuntu family system | `. /etc/os-release && echo "$ID $VERSION_ID"` | The package names below are Debian's and Ubuntu's; on another family, install the same programs with its package manager |
-| 64-bit x86 or ARM | `uname -m` (`x86_64` or `aarch64`) | Tell the person the machine is not supported |
+| A Debian or Ubuntu family system | `. /etc/os-release && echo "$ID $VERSION_ID"` | The package is a Debian package. Tell the person the machine is not supported |
+| 64-bit x86 | `dpkg --print-architecture` (`amd64`) | The package is built for `amd64` alone. Tell the person the machine is not supported |
+| systemd | `test -d /run/systemd/system` | The package runs BMO's services as systemd user units. Tell the person the machine is not supported; where they want BMO on their own PC without a server, the All-in-One desktop app is for that |
 | Not root | `test "$(id -u)" -ne 0` | Install as an ordinary user; ask the person which user owns BMO, and work as that user |
-| Memory | `free -g` shows 16 GB or more in total | Builds may be killed with less; say so, and go on only if the person agrees |
-| Disk | `df -BG --output=avail "$HOME"` shows 60 GB or more | Builds and releases need the room; ask the person to free some or pick another machine |
+| Disk | `df -BG --output=avail "$HOME"` shows 20 GB or more | The releases need the room; ask the person to free some or pick another machine |
 | Root for packages | `sudo -n true` | See 「Getting root once」 |
-| GitHub reachable | `git ls-remote https://github.com/ahas/bmo.git HEAD` | Where the network is down, say so. Where it asks for credentials, the repositories are not public to this person yet: ask them to sign in with `gh auth login` in a browser (`gh` from the `gh` package), then retry |
+| The package host reachable | `curl -fsS -o /dev/null https://pkg.ahas.io/apt/dists/nightly/InRelease` | Where the network is down, say so |
 
 ### Getting root once
 
-Installing packages and turning on lingering need root. Where `sudo -n true` fails, ask the person to let this
-session use sudo: in Claude Code they type `! sudo -v` in the prompt, which asks for their password on their own
-terminal; in another harness, ask them how it lets a command run as root. Never ask for the password itself in the
-chat. Then check `sudo -n true` again.
+Installing the package, the database role and lingering need root. Where `sudo -n true` fails, ask the person to
+let this session use sudo: in Claude Code they type `! sudo -v` in the prompt, which asks for their password on
+their own terminal; in another harness, ask them how it lets a command run as root. Never ask for the password
+itself in the chat. Then check `sudo -n true` again. Do this before step 3 and again before step 4 where the
+ticket has run out, since both run `sudo`.
 
-## 3. Install the prerequisites
+## 3. Install the package
 
-Install only what is missing; each line's first command checks.
-
-```sh
-# The system's packages.
-command -v git && command -v cc && command -v pkg-config && command -v curl && command -v jq && command -v zstd \
-  || sudo apt-get install -y git build-essential pkg-config libssl-dev curl jq ca-certificates unzip zstd
-
-# PostgreSQL, with a role for this user who may make databases.
-command -v psql || sudo apt-get install -y postgresql postgresql-contrib
-psql --dbname=postgres --command='select 1' >/dev/null 2>&1 \
-  || { sudo -u postgres createuser --createdb "$(id -un)" && createdb "$(id -un)"; }
-
-# Valkey (or Redis), which keeps the console's sessions.
-command -v valkey-server || command -v redis-server \
-  || sudo apt-get install -y valkey-server || sudo apt-get install -y redis-server
-
-# Lingering, so the services run without a login and start at boot; on a machine with systemd only.
-test -d /run/systemd/system || echo "no systemd: see 「A machine without systemd」"
-test ! -d /run/systemd/system \
-  || test "$(loginctl show-user "$(id -un)" --property=Linger --value)" = yes || sudo loginctl enable-linger "$(id -un)"
-
-# Rust, for this user.
-command -v cargo || { curl -fsSL https://sh.rustup.rs | sh -s -- -y && . "$HOME/.cargo/env"; }
-
-# Bun, at ~/.bun/bin/bun, where the services look for it.
-test -x "$HOME/.bun/bin/bun" || curl -fsSL https://bun.sh/install | bash
-```
-
-The preset's own needs are checked by the install itself (step 5): every program a repository needs is a `needs:`
-line naming what it is and where it comes from. Install each one it names, as above, and run the install again.
-Among them:
-
-- **Claude Code (`claude`)**, which runs BMO's agents: install it as its documentation says, then make sure it is
-  signed in for this user. Signing in opens a browser: ask the person to complete that sign-in, the one step only
-  they can do.
-- **`herdr`**, the terminal host the agents run in (https://github.com/herdrdev/herdr), at `~/.local/bin/herdr`. The
-  install builds it itself from its repository at the release `bmo-agency` declares; its build needs **Zig 0.16.0**
-  on the `PATH` (https://ziglang.org/download/), and the Rust toolchain its repository pins, which `rustup` fetches
-  on its own. Where its `needs:` line says the build failed, install what it names and run the install again.
-- **`litellm`**, the model gateway: `uv tool install 'litellm[proxy]'` (with `uv` from https://docs.astral.sh/uv/).
-- **`tmux`** and **gnome-remote-desktop** (`grdctl`) for the remote desktop, **`ffmpeg`** for the video units.
-
-## 4. Lay down the index and build the installer
-
-The index is the folder every repository is cloned into, `~/bmo` unless the person names another.
+Add BMO's APT repository with its signing key, then install the `bmo` package, which brings every system package
+the set runs on (PostgreSQL, Redis, ffmpeg, Python 3.11 and the rest):
 
 ```sh
-test -d ~/bmo/.git || git clone https://github.com/ahas/bmo.git ~/bmo
-git -C ~/bmo pull --ff-only
+test -f /usr/share/keyrings/bmo.gpg \
+  || curl -fsSL https://pkg.ahas.io/apt/bmo.gpg | sudo tee /usr/share/keyrings/bmo.gpg > /dev/null
+test -f /etc/apt/sources.list.d/bmo.list \
+  || echo "deb [signed-by=/usr/share/keyrings/bmo.gpg] https://pkg.ahas.io/apt nightly main" \
+     | sudo tee /etc/apt/sources.list.d/bmo.list > /dev/null
+sudo apt-get update
+sudo apt-get install -y bmo
 ```
 
-The installer is the testbed's `install` verb. Until BMO is installed, build it from source:
+## 4. Run the guided install
+
+The guided install, `bmo install --nightly`, does what only root makes and what no system package carries, then
+lays the install down from the nightly channel and keeps that channel for later upgrades and extensions. It reads
+its answers from standard input, one line each: the install (`1` Basic, `2` All-in-one, `3` Custom); for Custom,
+the extensions separated by spaces; and for Basic and Custom, the chat service (`1` the console only, `2` Telegram,
+`3` Discord). For Basic with Telegram:
 
 ```sh
-cd ~/bmo
-for pair in base/text:bmo-text base/chat:bmo-chat base/ui:bmo-ui services/testbed:bmo-testbed; do
-  folder=${pair%%:*}; name=${pair##*:}
-  test -d "$folder/.git" || git clone "https://github.com/ahas/$name.git" "$folder"
-done
-cargo build --release --manifest-path services/testbed/Cargo.toml -p bmo-testbed-cli
-installer="$HOME/bmo/services/testbed/target/release/bmo-testbed"
+printf '%s\n' 1 2 | bmo install --nightly
 ```
 
-Once the entry command and the testbed are installed (step 5 does them first), the same verb is `bmo install`, and
-you use that from then on, with `~/.local/bin` on the `PATH` (`export PATH="$HOME/.local/bin:$PATH"` where a fresh
-shell does not hold it yet).
-
-### A machine without systemd
-
-Where step 2 found no systemd, the set runs under the testbed's supervisor (bmo-testbed's `docs/supervise.md`): it
-runs the same unit files, and stand-ins for `systemctl`, `systemd-run` and `journalctl` on the PATH carry every
-call of the install and of the services to it. PostgreSQL and Valkey are started by their own service scripts
-(`sudo service postgresql start`, `sudo service valkey-server start`) where nothing starts them.
-
-Start the supervisor in the background, detached from your session, then put your shell under it before step 5:
+For Custom with research and notes, and Discord:
 
 ```sh
-setsid "$installer" supervise serve > /dev/null 2>&1 < /dev/null &
-"$installer" supervise status
-supervised() { "$installer" supervise env | sed -n "s/^$1=//p"; }
-export PATH="$(supervised PATH)" BMO_SUPERVISOR="$(supervised BMO_SUPERVISOR)" \
-  XDG_RUNTIME_DIR="$(supervised XDG_RUNTIME_DIR)"
+printf '%s\n' 3 'bmo-research bmo-note' 3 | bmo install --nightly
 ```
 
-The three exports are the lines `"$installer" supervise env` prints: the stand-ins first on the PATH, the
-supervisor's socket, and the runtime directory every service reads. Where your harness does not keep a shell's
-environment from one command to the next, run these lines before each command of step 5. Tell the person that nothing starts the
-supervisor when the machine starts: whatever starts their session must run `bmo-testbed supervise serve`, as the
-all-in-one desktop app does.
+It prints each step as a check (`✓`) or a cross (`✗`) with the next thing to do under it, and a value only the person
+has as a question (`?`). On its way it:
 
-## 5. Run the install
+- brings Redis to 6.2 or later where the system's is older, starts PostgreSQL and Redis, gives this user a
+  PostgreSQL role that may make databases and turns on lingering, so the services run without a login;
+- installs LiteLLM's proxy (with `pipx`), Claude Code where it is missing, and Google Chrome where no browser
+  stands;
+- runs the install until it ends or waits for a value, then adds each extension.
 
-First a dry run, which changes nothing and shows the whole plan:
+Where it stops at a question, the guided install has nothing more to read and ends; step 5 gives the values. Where
+it stops because the first chat agent cannot answer, Claude Code is not signed in for this user: ask the person to
+sign it in (in Claude Code they type `! claude` in the prompt and sign in with `/login`, the one step only they can
+do), then run the same command again.
+
+## 5. Give the values only the person has
+
+The install itself is the testbed's `install` verb, which the package holds, run on the channel the guided install
+kept:
 
 ```sh
-"$installer" install --preset personal --with bmo-telegram --index ~/bmo --dry-run
+installer=/usr/lib/bmo/bmo-testbed
+channel=https://pkg.ahas.io/units/nightly
+"$installer" install --preset basic --from "$channel"
 ```
 
-Then the install itself, the same words without `--dry-run`. Name the preset the person chose, and for `personal`
-and `team` the chat service with `--with`.
-
-Every step prints one JSON line: `step`, `status`, `detail` and `next`. Read every line and act on its status:
+Name the install the person chose: `basic` for Basic and Custom, `all-in-one` for All-in-one. Where the guided
+install stopped while adding an extension (its last line said it was adding one), run
+`"$installer" install --add <extension> --from "$channel"` instead. Every step prints one
+JSON line, `step`, `status`, `detail` and `next`; read every line and act on its status:
 
 | Status | What you do |
 |---|---|
 | `ok` | Nothing; it is done |
-| `planned` | In a dry run, what would be done. In a real run, a settings file waiting for a file a service makes once it runs; it is written later in the same run |
-| `needs-input` | A value only the person has. `detail` says what it is and where they find it; `next` is the command that keeps it. Gather every `needs-input` of the run, ask the person for all of them in one message, and keep each as below |
+| `planned` | A settings file waiting for a file a service makes once it runs; it is written later in the same run |
+| `needs-input` | A value only the person has. `detail` says what it is and where they find it; the step is `input:<name>`. Gather every `needs-input` of the run, ask the person for all of them in one message, and keep each as below |
 | `failed` | `detail` says what went wrong and `next` what to do. Mend it, then run the install again |
 
 The run stops at the end of a stage where a step failed or waits for input, and the last line, `done`, says how it
@@ -178,11 +141,11 @@ stands. Exit codes: 0 done, 1 a step failed, 2 the words were refused, 3 waiting
 Write the value into a temporary file with your file-writing tool, then:
 
 ```sh
-"$installer" install --set <name> --index ~/bmo < /path/to/the-temporary-file && rm /path/to/the-temporary-file
+"$installer" install --set <name> --from "$channel" < /path/to/the-temporary-file && rm /path/to/the-temporary-file
 ```
 
 The value is kept where the repository's declaration says, in the secret store (`~/.local/share/bmo/data/env/`) for
-a secret. The inputs a preset asks for are these; each line's `detail` says the rest:
+a secret. The inputs an install asks for are these; each line's `detail` says the rest:
 
 | Input | What it is |
 |---|---|
@@ -192,31 +155,35 @@ a secret. The inputs a preset asks for are these; each line's `detail` says the 
 | `receiver.owner-sender`, `receiver.language` | The person's own id on their chat service, and the language BMO answers them in |
 | `telegram.bot`, `telegram.owner-id` | Telegram: the bot's token from @BotFather, and the person's numeric Telegram id |
 | `discord.bot`, `discord.owner-id`, `discord.owner-channel` | Discord: the bot's token, the person's id and the channel of their direct messages with the bot |
-| `remote.desktop-password` | The password of the remote desktop the console opens |
-| `voice.*`, `eye.*`, `jake.*` | Operator only: the voice node, a Hugging Face sign-in, a vision key; the remote machine hub's public name, the HTTPS address its agent downloads are served at and the folder they are published into. None has a default: every address is the person's own deployment's |
+| `voice.*`, `eye.*`, `jake.*` | All-in-one only: the voice node, a Hugging Face sign-in, a vision key; the remote machine hub's public name, the HTTPS address its agent downloads are served at and the folder they are published into. None has a default: every address is the person's own deployment's |
 
 Never invent a value. Where the person does not know one, tell them where `detail` says it is found.
 
+Once every value is kept, run the same guided install of step 4 again: it goes on where it stopped, the
+extensions among it.
+
 ### What the install does, in order
 
-1. Resolves the preset and keeps it in `~/.local/share/bmo/data/install/preset.json`.
-2. Clones every repository the preset names into the index (`~/bmo/base/…`, `~/bmo/services/…`).
+1. Resolves the install from the channel's presets file and keeps it in
+   `~/.local/share/bmo/data/install/preset.json`.
+2. Takes each repository's artifact from the channel (`clone:<repository>`), its digest and signature checked
+   before it is unpacked; nothing is built.
 3. Reads each repository's `install.toml`: the programs, ports, tokens, inputs, databases and settings it needs.
 4. Checks every program (`needs:`), every port (`port:`) and every input (`input:`).
 5. Makes the tokens, the PostgreSQL databases and every settings file, and the console features file that leaves
-   out what the preset does not hold.
-6. Puts each repository's first release live, one at a time, in the preset's order, through the testbed's
-   deployment, and runs its after-steps: the first console account, the first chat agent and the general lessons
-   its empty brain starts from, the owner's room.
+   out what the install does not hold.
+6. Puts each repository's release live, one at a time, in the install's order, through the testbed's deployment,
+   and runs its after-steps: the first console account, the first chat agent and the general lessons its empty
+   brain starts from, the owner's room.
 7. Asks every service's health and runs the repositories' own verifications, among them a test message into the
    person's own room.
 
 ## 6. Verify
 
-Once the last line is `done` with status `ok`:
+Once the guided install ends with "BMO is installed":
 
 ```sh
-bmo install --status --index ~/bmo
+"$installer" install --status --from "$channel"
 ```
 
 Every line must be `ok`. Then check by hand what a person would see:
@@ -224,7 +191,7 @@ Every line must be `ok`. Then check by hand what a person would see:
 - Open the console's address (the `done` line's `next`) with `curl -fsS -o /dev/null -w '%{http_code}\n' <address>login`;
   it answers 200.
 - The verification lines `verify:bmo-receiver:…` passed: a test message stands in the person's own room.
-- For `operator`, the `verify:…:proxy` lines passed: the install writes the web paths of the face and the script
+- For All-in-one, the `verify:…:proxy` lines passed: the install writes the web paths of the face and the script
   studio as files under the data root's `proxy/` folder, and the machine's nginx includes them once. Where the line
   failed, ask the person to let you use root (「Getting root once」), add `include <data root>/proxy/*.conf;` inside
   the nginx server block that serves the console's address, check it with `sudo nginx -t`, reload nginx with
@@ -237,7 +204,9 @@ Every line must be `ok`. Then check by hand what a person would see:
 Tell them, in their language and in a few lines:
 
 - the console's address and the name they sign in with (never the password);
-- the preset installed and the chat service;
+- the install chosen and the chat service;
+- that `bmo` lists BMO's commands, `bmo extension list` the extensions they can add and `bmo upgrade` moves BMO to
+  the channel's newest;
 - anything left for later that the install named, such as a part that needs a domain or a GPU.
 
 ## What the install keeps true
@@ -259,34 +228,34 @@ These hold for every install, and a program that packages BMO for one person's c
   one program reading its settings from the data root.
 - **A machine without systemd runs the set under the testbed's supervisor.** It runs the same unit files, and its
   stand-ins carry every `systemctl --user`, `systemd-run --user` and `journalctl --user` call of the install and
-  the services to it, so the install takes the same steps (「A machine without systemd」). The all-in-one desktop
-  app installs and runs the personal preset this way on a person's own computer, and on Windows inside a WSL 2
-  distribution of its own.
+  the services to it (bmo-testbed's `docs/supervise.md`). The all-in-one desktop app installs and runs BMO this way
+  on a person's own computer, and on Windows inside a WSL 2 distribution of its own.
 - **No address points at another deployment.** Every address a service, an installer or a download names is the
   person's own deployment's, given as an input; none has a default naming anybody else's servers.
 
 ## Later
 
-- **Continue a stopped install:** run the same `bmo install --preset …` again.
-- **Add one repository:** `bmo install --add <repository> --index ~/bmo`, for example `bmo-research`. It is cloned,
-  set up and put live, and the console shows what it turns on. Once BMO runs on the machine, this is BMO's own work,
-  the supervisor's alone: it runs `--add` only on the person's approval for that one repository, and none of its
-  jobs or workers ever runs it. Run it yourself only while you are installing, before BMO answers.
-- **See how it stands:** `bmo install --status --index ~/bmo`.
-- **Move to a newer state of the set:** `bmo upgrade --index ~/bmo` moves every repository of the install to its
-  newest release tag, and `bmo upgrade --nightly --index ~/bmo` to the head of every main branch, the day's
-  nightly; each checkout is moved forward, never over changes, and each installed repository is deployed again in
-  the install's order. Pull the index first (`git -C ~/bmo pull --ff-only`). It restarts every service, BMO's
-  agents among them, so run it yourself in a terminal, never from inside BMO.
+- **Continue a stopped install:** run the same guided install again.
+- **Add an extension:** `bmo extension list` lists every extension the channel carries, the installed ones marked,
+  and `bmo extension add <name>…` adds each, for example `bmo-research`, asking each value it waits for as the guided
+  install does. Once BMO runs on the machine, this is BMO's own work, the supervisor's alone: it adds an extension
+  only on the person's approval for that one repository, and none of its jobs or workers ever does. Add one yourself
+  only while you are installing, before BMO answers.
+- **See how it stands:** `"$installer" install --status --from "$channel"`.
+- **Move to a newer state of the set:** `bmo upgrade` moves every repository of the install to the newest of the
+  channel the install came from, the testbed first; `sudo apt-get update && sudo apt-get install bmo` moves the
+  package itself. It restarts every service, BMO's agents among them, so run it yourself in a terminal, never from
+  inside BMO.
 
 ## When something fails
 
 | Line | Likely cause and mend |
 |---|---|
-| `clone:…` failed | No network, or no access to the repository: see the GitHub check in step 2 |
+| `apt-get` cannot find `bmo` | The APT source of step 3 is missing or `apt-get update` did not run: add it and update again |
+| `clone:…` failed | No network, or the channel does not carry that repository's artifact yet: say so to the person |
 | `needs:…` failed | Install the program its `detail` names, then rerun |
 | `port:…` failed | Another program listens on that port: find it with `ss -ltnp 'sport = :<port>'` and tell the person which program it is before stopping anything |
-| `database:…` failed | PostgreSQL is not running (`systemctl status postgresql`) or the user may not make databases (step 3) |
-| `deploy:…` failed | Read the deployment's journal, the command in `next`; mend what it names, then rerun. A build that ran out of memory says so there |
+| `database:…` failed | PostgreSQL is not running (`systemctl status postgresql`) or the user may not make databases: run the guided install again, which gives the role |
+| `deploy:…` failed | Read the deployment's journal, the command in `next`; mend what it names, then rerun |
 | `after:…` failed | Its `detail` quotes what the step said; mend it and rerun. Never delete a settings file to start over: settings are written once and kept |
 | `verify:…` failed | The service is up but does not do its work yet: read its journal with `journalctl --user -u <unit>` |

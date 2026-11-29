@@ -23,13 +23,24 @@ BMO 시스템은 저장소의 묶음입니다. 유닛 하나가 저장소 하나
 
 ## 설치
 
-BMO는 사람이 직접 설치하지 않고 코딩 에이전트가 설치합니다. BMO를 돌릴 컴퓨터에서 Claude Code나 Codex를 열고 아래 한 줄을 건네세요.
+BMO는 `bmo` 패키지 하나로 설치합니다. systemd가 있는 64비트 Debian·Ubuntu 머신에서 BMO의 APT 저장소를 추가하고, 패키지를 설치한 뒤 안내형 설치를 실행하세요.
+
+```sh
+curl -fsSL https://pkg.ahas.io/apt/bmo.gpg | sudo tee /usr/share/keyrings/bmo.gpg > /dev/null
+echo "deb [signed-by=/usr/share/keyrings/bmo.gpg] https://pkg.ahas.io/apt nightly main" | sudo tee /etc/apt/sources.list.d/bmo.list
+sudo apt-get update && sudo apt-get install -y bmo
+bmo install --nightly
+```
+
+안내형 설치는 어떤 설치를 원하는지 묻습니다. 기본(콘솔, 에이전트, 기억, 잡, 웹 읽기, 보고서, 비전), 올인원(모든 유닛), 커스텀(기본에 고른 익스텐션을 더함) 중에서 고르고, BMO와 어디서 대화할지도 고릅니다. sudo는 한 번만 묻고, 당신만 가진 값만 물은 뒤, 끝나면 콘솔 주소를 알려 줍니다. 모든 유닛은 패키지 서버에서 빌드된 아티팩트로 받으므로 내 컴퓨터에서는 아무것도 빌드하지 않습니다. 지금은 모든 저장소의 최신 main을 담은 `nightly` 채널만 공개되어 있습니다.
+
+설치한 뒤에는 `bmo extension list`와 `bmo extension add <이름>`으로 익스텐션을 더하고, `bmo upgrade`로 채널의 최신 버전으로 올립니다.
+
+코딩 에이전트에게 전부 맡길 수도 있습니다. 그 컴퓨터에서 Claude Code나 Codex를 열고 아래 한 줄을 건네면 `INSTALL.md`를 따라 설치합니다.
 
 ```
 https://bmo.ahas.io/install.md 를 읽고 이 컴퓨터에 BMO를 설치해 줘.
 ```
-
-에이전트는 `INSTALL.md`를 따릅니다. `presets.toml`에 있는 설치 종류 `personal`(개인), `team`(팀), `operator`(운영자) 중 무엇을 원하는지 묻고, 당신만 가진 것만 물은 뒤, 끝나면 콘솔 주소를 알려 줍니다.
 
 ## 폴더 구성
 

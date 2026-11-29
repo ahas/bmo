@@ -23,13 +23,24 @@ BMO 系统是一组仓库：每个单元一个仓库，全部并排放在这个�
 
 ## 安装
 
-BMO 由编程智能体安装，而不是手动安装。在将要运行 BMO 的机器上打开 Claude Code 或 Codex，把下面这一行交给它：
+BMO 用一个 `bmo` 软件包安装。在带 systemd 的 64 位 Debian 或 Ubuntu 机器上，添加 BMO 的 APT 软件源，安装软件包，然后运行引导式安装：
+
+```sh
+curl -fsSL https://pkg.ahas.io/apt/bmo.gpg | sudo tee /usr/share/keyrings/bmo.gpg > /dev/null
+echo "deb [signed-by=/usr/share/keyrings/bmo.gpg] https://pkg.ahas.io/apt nightly main" | sudo tee /etc/apt/sources.list.d/bmo.list
+sudo apt-get update && sudo apt-get install -y bmo
+bmo install --nightly
+```
+
+引导式安装会问你要哪种安装：基础（控制台、智能体、记忆、作业、网页读取、报告、视觉）、全合一（所有单元）或自定义（基础加上你挑选的扩展），以及你要在哪里和 BMO 对话。它只请求一次 sudo，只向你索取只有你才有的值，完成后告诉你控制台的地址。所有单元都以构建好的制品从软件包服务器获取，你的机器上不构建任何东西。目前只发布了汇集各仓库最新 main 的 `nightly` 频道。
+
+安装后，用 `bmo extension list` 和 `bmo extension add <名称>` 添加扩展，用 `bmo upgrade` 升级到频道的最新版本。
+
+也可以全部交给编程智能体：在那台机器上打开 Claude Code 或 Codex，把下面这一行交给它，它会按照 `INSTALL.md` 安装。
 
 ```
 阅读 https://bmo.ahas.io/install.md，在这台机器上安装 BMO。
 ```
-
-智能体按照 `INSTALL.md` 进行：它会问你要 `presets.toml` 中列出的哪种安装——`personal`（个人）、`team`（团队）或 `operator`（运营者），只向你索取只有你才有的东西，完成后告诉你控制台的地址。
 
 ## 文件夹
 
