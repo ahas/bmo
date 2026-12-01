@@ -56,7 +56,7 @@ https://bmo.ahas.io/install.md を読んで、このマシンに BMO をイン�
 | フォルダ | リポジトリ | 役割 |
 |---|---|---|
 | `base/chat` | [bmo-chat](https://github.com/ahas/bmo-chat) | プロバイダーとレシーバーの間のチャットプロトコルとそのクライアント |
-| `base/text` | [bmo-text](https://github.com/ahas/bmo-text) | ルーム、コンソール、アーカイブが読むとおりに読み書きする Markdown とテキスト |
+| `base/text` | [bmo-text](https://github.com/ahas/bmo-text) | ルーム、コンソール、アーティファクトが読むとおりに読み書きする Markdown とテキスト |
 | `base/ui` | [bmo-ui](https://github.com/ahas/bmo-ui) | コンソールの Nuxt レイヤー：すべての画面を形づくるトークン、コンポーネント、振る舞い |
 | `resources/persona` | [bmo-persona](https://github.com/ahas/bmo-persona) | チャットエージェントのペルソナ層と設定資料 |
 | `resources/skills` | [bmo-skills](https://github.com/ahas/bmo-skills) | ワーカーに渡すスキルと、それを配置する道具 |

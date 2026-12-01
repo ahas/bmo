@@ -66,7 +66,7 @@ Read https://bmo.ahas.io/install.md and install BMO on this machine.
 | Folder | Repository | Role |
 |---|---|---|
 | `base/chat` | [bmo-chat](https://github.com/ahas/bmo-chat) | The chat protocol between a provider and the receiver, and its client |
-| `base/text` | [bmo-text](https://github.com/ahas/bmo-text) | Markdown and text read and written the way rooms, the console and the archive read them |
+| `base/text` | [bmo-text](https://github.com/ahas/bmo-text) | Markdown and text read and written the way rooms, the console and the artifact read them |
 | `base/ui` | [bmo-ui](https://github.com/ahas/bmo-ui) | The console's Nuxt layer: tokens, components and behaviours every screen is built from |
 | `resources/persona` | [bmo-persona](https://github.com/ahas/bmo-persona) | The persona layers and the lore library of a chat agent |
 | `resources/skills` | [bmo-skills](https://github.com/ahas/bmo-skills) | The skills a worker is given, and the placer that hands them over |

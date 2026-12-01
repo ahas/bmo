@@ -56,7 +56,7 @@ bmo install --nightly
 | 文件夹 | 仓库 | 职责 |
 |---|---|---|
 | `base/chat` | [bmo-chat](https://github.com/ahas/bmo-chat) | 提供方与接收方之间的聊天协议及其客户端 |
-| `base/text` | [bmo-text](https://github.com/ahas/bmo-text) | 按房间、控制台和归档的读法来读写的 Markdown 与文本 |
+| `base/text` | [bmo-text](https://github.com/ahas/bmo-text) | 按房间、控制台和制品的读法来读写的 Markdown 与文本 |
 | `base/ui` | [bmo-ui](https://github.com/ahas/bmo-ui) | 控制台的 Nuxt 层：构成每个界面的设计令牌、组件与行为 |
 | `resources/persona` | [bmo-persona](https://github.com/ahas/bmo-persona) | 聊天智能体的人设层与设定集 |
 | `resources/skills` | [bmo-skills](https://github.com/ahas/bmo-skills) | 交给工作者的技能，以及分发它们的放置工具 |
