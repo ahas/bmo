@@ -91,6 +91,12 @@
 - **Work relation (일의 관계)** — a link between two works, such as a handover, an inspection, a
   reference, a report or a change request. Work relations form a web of their own and never follow the
   organisation's tree.
+- **Project (프로젝트)** — the place one undertaking is carried on, kept by bmo-project. It holds links to the
+  material the undertaking produced and rests on, which stays in the services that keep it, and carries four
+  things of its own: its workers, its repositories, its TODO queue and its chat room. A project belongs to a person
+  or to an organisation unit; its members are those given a permission on it and the people the units joined to it
+  reach, and it never reaches outside its company. A work enters a project only as one of its links: the work tree
+  is the organisation's record of assignment, a project a place the work is done in.
 - **Node (노드)** — a machine the system reaches: where an engine stands, where a card is lent, where a
   worker's checkout may be.
 
