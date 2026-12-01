@@ -21,8 +21,8 @@ name = "bmo-ui"
 folder = "base/ui"
 url = "https://github.com/ahas/bmo-ui.git"
 
-# The shared base every application builds on: a base library the applications take by path,
-# checked out beside them and here for the install to find.
+# The shared base every application builds on: applications take it by a path leading into this
+# folder, so the one clone here is what every build and every install of the set reads.
 [[repository]]
 name = "bmo-app-sdk"
 folder = "base/app-sdk"
