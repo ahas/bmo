@@ -52,6 +52,7 @@ Run each check; what to do where it fails stands beside it.
 | systemd | `test -d /run/systemd/system` | The package runs BMO's services as systemd user units. Tell the person the machine is not supported; where they want BMO on their own PC without a server, the All-in-One desktop app is for that |
 | Not root | `test "$(id -u)" -ne 0` | Install as an ordinary user; ask the person which user owns BMO, and work as that user |
 | Disk | `df -BG --output=avail "$HOME"` shows 20 GB or more | The releases need the room; ask the person to free some or pick another machine |
+| CPU features | `grep -qw avx2 /proc/cpuinfo && echo holds-avx2` | BMO builds and runs on any x86-64 CPU and asks no AVX, AVX2 or later feature of the machine. Where a build ends on `Illegal instruction` with `CPU lacks AVX support`, a prebuilt native module assumed a feature this CPU lacks: move that module off the version that assumes it. The install's own `machine:cpu` line names what the machine holds, and a `cpu:…` line fails only where a repository's declaration says it needs the feature |
 | Root for packages | `sudo -n true` | See 「Getting root once」 |
 | The package host reachable | `curl -fsS -o /dev/null https://pkg.ahas.io/apt/dists/nightly/InRelease` | Where the network is down, say so |
 
@@ -62,6 +63,26 @@ let this session use sudo: in Claude Code they type `! sudo -v` in the prompt, w
 their own terminal; in another harness, ask them how it lets a command run as root. Never ask for the password
 itself in the chat. Then check `sudo -n true` again. Do this before step 3 and again before step 4 where the
 ticket has run out, since both run `sudo`.
+
+### What the machine must already hold
+
+The package and the guided install between them bring everything the set runs on: every system package the
+`bmo` package depends on (PostgreSQL, Redis, ffmpeg, Python and the rest), Redis raised to 6.2 or later, the
+PostgreSQL role for this user, lingering so the services run without a login, LiteLLM's proxy through `pipx`,
+Claude Code where it is missing, and Google Chrome where no browser stands. What they cannot bring is what only
+a person can do and what a build from source needs:
+
+- **Claude Code signed in**, once, by the person: `claude`, then `/login`. Nothing else on the machine can do it.
+- **Building the set from its source instead of from a channel** — a `bmo-testbed install` with no `--from` —
+  needs the compilers too, and the install's `needs:` lines name each with its own command: Rust through
+  `curl https://sh.rustup.rs -sSf | sh`, Bun through `curl -fsSL https://bun.sh/install | bash` (it is looked for
+  at `~/.bun/bin/bun`), git, rsync, `jq`, `curl`, `systemd-run`, `pg_isready`, and Zig `0.16.0` on the `PATH`
+  for the one program built from source, the terminal host `herdr`.
+- **Lingering and the database role**, which the guided install does with root (`loginctl enable-linger`, and a
+  PostgreSQL role that may create databases); an install run straight from source expects both to stand already.
+
+Where a `needs:` line fails, its `detail` says what the program is for and `next` where it comes from; every need
+of every repository of the preset is asked in one pass, so the whole list is in one run's lines.
 
 ## 3. Install the package
 
@@ -121,7 +142,11 @@ channel=https://pkg.ahas.io/units/nightly
 "$installer" install --preset basic --from "$channel"
 ```
 
-Name the install the person chose: `basic` for Basic and Custom, `all-in-one` for All-in-one. Where the guided
+Name the install the person chose: `basic` for Basic and Custom, `all-in-one` for All-in-one. The presets an
+operator installs by hand are `server` (one person's set on a machine with no desktop), `personal` (the same and
+the remote desktop, which needs a GNOME session on the machine), `team` and `operator`; each repository of a
+preset is asked for its own needs, so the desktopless machine takes `server` rather than stopping on a program
+only the remote desktop wants. Where the guided
 install stopped while adding an extension (its last line said it was adding one), run
 `"$installer" install --add <extension> --from "$channel"` instead. Every step prints one
 JSON line, `step`, `status`, `detail` and `next`; read every line and act on its status:
@@ -151,6 +176,7 @@ a secret. The inputs an install asks for are these; each line's `detail` says th
 |---|---|
 | `web.owner-name`, `web.owner-password` | The name and password the person signs in to the console with; they choose both |
 | `web.public-address` | The console's address as the person will open it; `http://127.0.0.1:3210/bmo/` unless they put it behind a domain |
+| `web.listen-host` | The address the console listens on. Never asked: it stands at `127.0.0.1`, and only a reverse proxy standing on another host needs it given with `--set` as the address that proxy reaches this machine at |
 | `persona.owner-name` | What BMO calls the person in conversation |
 | `receiver.owner-sender`, `receiver.language` | The person's own id on their chat service, and the language BMO answers them in |
 | `telegram.bot`, `telegram.owner-id` | Telegram: the bot's token from @BotFather, and the person's numeric Telegram id |
@@ -169,7 +195,9 @@ extensions among it.
 2. Takes each repository's artifact from the channel (`clone:<repository>`), its digest and signature checked
    before it is unpacked; nothing is built.
 3. Reads each repository's `install.toml`: the programs, ports, tokens, inputs, databases and settings it needs.
-4. Checks every program (`needs:`), every port (`port:`) and every input (`input:`).
+4. Checks every program (`needs:`), what the CPU is able of (`machine:cpu`) and every feature a repository
+   declares (`cpu:`), every repository each build reads from outside its own checkout (`builds-against:`), every
+   port (`port:`) and every input (`input:`).
 5. Makes the tokens, the PostgreSQL databases and every settings file, and the console features file that leaves
    out what the install does not hold.
 6. Puts each repository's release live, one at a time, in the install's order, through the testbed's deployment,
@@ -242,6 +270,14 @@ These hold for every install, and a program that packages BMO for one person's c
   only on the person's approval for that one repository, and none of its jobs or workers ever does. Add one yourself
   only while you are installing, before BMO answers.
 - **See how it stands:** `"$installer" install --status --from "$channel"`.
+- **Install a fix of your own on top of an upstream commit,** where an upstream commit cannot build on this
+  machine: fix it in that repository's checkout and put it live by hand with
+  `bmo-testbed deploy --commit <your commit> --local-commit`, which says so on a warning because no remote holds
+  it. The install then finds that repository's deploy tree standing and leaves it as it is, and goes on with the
+  rest. Take the fix upstream as soon as you can: a release laid that way is lost with the disk.
+- **Back up:** nothing is backed up until `~/.local/share/bmo/data/env/backup.toml` stands; until it does the
+  backup's own unit says so once an hour and ends well, so no failed unit stands on a new machine
+  (bmo-testbed's `docs/backup.md`, 「The settings」).
 - **Move to a newer state of the set:** `bmo upgrade` moves every repository of the install to the newest of the
   channel the install came from, the testbed first; `sudo apt-get update && sudo apt-get install bmo` moves the
   package itself. It restarts every service, BMO's agents among them, so run it yourself in a terminal, never from
@@ -254,8 +290,10 @@ These hold for every install, and a program that packages BMO for one person's c
 | `apt-get` cannot find `bmo` | The APT source of step 3 is missing or `apt-get update` did not run: add it and update again |
 | `clone:…` failed | No network, or the channel does not carry that repository's artifact yet: say so to the person |
 | `needs:…` failed | Install the program its `detail` names, then rerun |
+| `cpu:…` failed | A repository declared a CPU feature this machine lacks. Read its `detail`: the set asks no feature of its own, so the declaration or the machine is what changed |
+| `builds-against:…` failed | The repository builds against a checkout that is not there. Its `detail` names the manifest, the path as it is written and where the build looks; clone what it reads there, or add it to the preset's `clone` list, then rerun |
 | `port:…` failed | Another program listens on that port: find it with `ss -ltnp 'sport = :<port>'` and tell the person which program it is before stopping anything |
 | `database:…` failed | PostgreSQL is not running (`systemctl status postgresql`) or the user may not make databases: run the guided install again, which gives the role |
-| `deploy:…` failed | Read the deployment's journal, the command in `next`; mend what it names, then rerun |
+| `deploy:…` failed | Its `detail` carries what the deployment ended on, the failed step and the end of what that step said. Where that is not enough, read the deployment's journal, the command in `next`; mend what it names, then rerun |
 | `after:…` failed | Its `detail` quotes what the step said; mend it and rerun. Never delete a settings file to start over: settings are written once and kept |
 | `verify:…` failed | The service is up but does not do its work yet: read its journal with `journalctl --user -u <unit>` |
