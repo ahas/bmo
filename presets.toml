@@ -64,6 +64,11 @@ folder = "services/pocket"
 url = "https://github.com/ahas/bmo-pocket.git"
 
 [[repository]]
+name = "bmo-secret"
+folder = "services/secret"
+url = "https://github.com/ahas/bmo-secret.git"
+
+[[repository]]
 name = "bmo-web"
 folder = "services/web"
 url = "https://github.com/ahas/bmo-web.git"
@@ -215,6 +220,7 @@ units = [
   "bmo-cli",
   "bmo-pocket",
   "bmo-testbed",
+  "bmo-secret",
   "bmo-web",
   "bmo-job",
   "bmo-brain",
@@ -249,6 +255,7 @@ units = [
   "bmo-cli",
   "bmo-pocket",
   "bmo-testbed",
+  "bmo-secret",
   "bmo-web",
   "bmo-job",
   "bmo-brain",

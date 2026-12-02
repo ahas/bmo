@@ -83,6 +83,7 @@ https://bmo.ahas.io/install.md 를 읽고 이 컴퓨터에 BMO를 설치해 줘.
 | `services/remote` | [bmo-remote](https://github.com/ahas/bmo-remote) | 콘솔 뒤의 터미널 세션과 원격 데스크톱 |
 | `services/research` | [bmo-research](https://github.com/ahas/bmo-research) | 문서로 남는 리서치 |
 | `services/review` | [bmo-review](https://github.com/ahas/bmo-review) | 등록된 체크아웃에 대한 코드 리뷰 |
+| `services/secret` | [bmo-secret](https://github.com/ahas/bmo-secret) | 비밀 저장소: 배포의 비밀 파일들, 소유자 키별 공간 |
 | `services/site` | [bmo-site](https://github.com/ahas/bmo-site) | bmo.ahas.io 프로젝트 사이트 |
 | `services/telegram` | [bmo-telegram](https://github.com/ahas/bmo-telegram) | Telegram 채팅 프로바이더 |
 | `services/testbed` | [bmo-testbed](https://github.com/ahas/bmo-testbed) | 테스트베드: 대기열, 전체 테스트, 빠른 검사, 배포 |

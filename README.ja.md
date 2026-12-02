@@ -83,6 +83,7 @@ https://bmo.ahas.io/install.md を読んで、このマシンに BMO をイン�
 | `services/remote` | [bmo-remote](https://github.com/ahas/bmo-remote) | コンソールの裏にあるターミナルセッションとリモートデスクトップ |
 | `services/research` | [bmo-research](https://github.com/ahas/bmo-research) | 文書として残るリサーチ |
 | `services/review` | [bmo-review](https://github.com/ahas/bmo-review) | 登録されたチェックアウトのコードレビュー |
+| `services/secret` | [bmo-secret](https://github.com/ahas/bmo-secret) | 秘密のストア：デプロイの秘密ファイル、所有者キーごとの空間 |
 | `services/site` | [bmo-site](https://github.com/ahas/bmo-site) | bmo.ahas.io のプロジェクトサイト |
 | `services/telegram` | [bmo-telegram](https://github.com/ahas/bmo-telegram) | Telegram チャットプロバイダー |
 | `services/testbed` | [bmo-testbed](https://github.com/ahas/bmo-testbed) | テストベッド：キュー、テストスイート、クイックチェック、デプロイ |

@@ -83,6 +83,7 @@ bmo install --nightly
 | `services/remote` | [bmo-remote](https://github.com/ahas/bmo-remote) | 控制台背后的终端会话与远程桌面 |
 | `services/research` | [bmo-research](https://github.com/ahas/bmo-research) | 以文档形式留存的调研 |
 | `services/review` | [bmo-review](https://github.com/ahas/bmo-review) | 针对已登记检出的代码审查 |
+| `services/secret` | [bmo-secret](https://github.com/ahas/bmo-secret) | 秘密存储：部署的秘密文件，按所有者键划分的空间 |
 | `services/site` | [bmo-site](https://github.com/ahas/bmo-site) | bmo.ahas.io 项目网站 |
 | `services/telegram` | [bmo-telegram](https://github.com/ahas/bmo-telegram) | Telegram 聊天提供方 |
 | `services/testbed` | [bmo-testbed](https://github.com/ahas/bmo-testbed) | 测试台：队列、完整测试、快速检查与部署 |

@@ -93,6 +93,7 @@ Read https://bmo.ahas.io/install.md and install BMO on this machine.
 | `services/remote` | [bmo-remote](https://github.com/ahas/bmo-remote) | Terminal sessions and the remote desktop behind the console |
 | `services/research` | [bmo-research](https://github.com/ahas/bmo-research) | Research runs filed as documents |
 | `services/review` | [bmo-review](https://github.com/ahas/bmo-review) | Code review over the registered checkouts |
+| `services/secret` | [bmo-secret](https://github.com/ahas/bmo-secret) | The secret store: the deployment's files of secrets, one space per owner key |
 | `services/site` | [bmo-site](https://github.com/ahas/bmo-site) | The project site at bmo.ahas.io |
 | `services/telegram` | [bmo-telegram](https://github.com/ahas/bmo-telegram) | The Telegram chat provider |
 | `services/testbed` | [bmo-testbed](https://github.com/ahas/bmo-testbed) | The testbed: the queue, the suite, the quick checks and the deployment |
