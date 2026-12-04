@@ -19,9 +19,9 @@
 
 <p align="center"><b>English</b> | <a href="README.ko.md">한국어</a> | <a href="README.ja.md">日本語</a> | <a href="README.zh-CN.md">简体中文</a></p>
 
-The BMO system as a set of repositories, one unit each, standing together in this folder. How the
-system stands is the section below; what each unit does is that unit's own README.
-This repository tracks this index, the install runbook with its presets and the one loose script; no unit is tracked here,
+The BMO system as a set of repositories, one unit each, standing together in this folder. The shape
+every unit holds to is `STRUCTURE.md`; what each unit does is that unit's own README and documents.
+This repository tracks the structure, this index, the install runbook with its presets and the one loose script; no unit is tracked here,
 and a unit is cloned by its own name beside the others.
 
 ## Installing
@@ -60,28 +60,6 @@ Read https://bmo.ahas.io/install.md and install BMO on this machine.
 | `resources/` | Content only, placed where its readers look; runs nothing |
 | `services/` | The services, one each, and the platform's own mechanism among them |
 | `tools/` | The open space for tools: one folder per tool, added or removed without any other unit changing |
-
-## How the system stands
-
-- **Units:** the system is a set of repositories, one unit each, in the four folders above; it has no build
-  and no process of its own.
-- **Reaching a unit:** a unit reaches another only through what that unit publishes — its HTTP API, events,
-  client or command — and imports nothing of another but a base library or a service's published client.
-- **A turn:** a room's words go through their provider to the receiver, which decides whom they wake; the gate
-  sanitises the turn and picks its reference from the memory service; agency carries it in a session of the
-  agent's role and model with the tools the tool host serves; the answer returns the same way.
-- **Work:** the job service stores items, their questions and leases, and executes nothing; a chat agent files
-  an item, a worker leases it and works in its checkout, and the receiver wakes the filer when the job ends.
-- **Tools:** a tool declares itself by a manifest, and the tool host serves it under the calling session's
-  grants.
-- **Builds and deployment:** one testbed serves every repository on a machine — one queue for heavy builds and
-  tests, one shared build directory, quick checks and release-based deployments.
-- **Accounts:** an account stands on its own; its roles, agents, sessions and pool count are its own.
-- **Machines:** the node service is the one list of machines; an engine stands on a node, and the card arbiter
-  places engines on the cards.
-- **Time:** no clock ends work; a wait waits for its event, and what runs at once is bounded by count.
-- **Language and data:** everything inside a unit is English, what a person reads is a language pack the
-  console holds, and no repository holds personal data.
 
 ## The units
 
