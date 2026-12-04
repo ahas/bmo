@@ -1,7 +1,6 @@
 # Structure of the BMO system
 
-Only the owner changes this document. It states the system's macro structure: what each part is for and
-how it works.
+The system's macro structure: what each part is for and how it works.
 
 ## Units
 
