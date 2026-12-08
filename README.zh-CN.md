@@ -34,7 +34,7 @@ bmo install --nightly
 
 引导式安装会问你要哪种安装：基础（控制台、智能体、记忆、作业、网页读取、报告、视觉）、全合一（所有单元）或自定义（基础加上你挑选的扩展），以及你要在哪里和 BMO 对话。它只请求一次 sudo，只向你索取只有你才有的值，完成后告诉你控制台的地址。所有单元都以构建好的制品从软件包服务器获取，你的机器上不构建任何东西。目前只发布了汇集各仓库最新 main 的 `nightly` 频道。
 
-安装后，用 `bmo extension list` 和 `bmo extension add <名称>` 添加扩展，用 `bmo upgrade` 升级到频道的最新版本。
+安装后，用 `bmo extension list` 和 `bmo extension add <名称>` 添加扩展，用 `bmo upgrade` 升级到频道的最新版本。运行 1.0.0-beta.3 的机器，无论是从源码构建还是用软件包安装的，都按 [`UPGRADE.md`](UPGRADE.md) 升级到 1.0.0-beta.4；在预构建安装上只自己构建部分服务的方法也在那里。
 
 也可以全部交给编程智能体：在那台机器上打开 Claude Code 或 Codex，把下面这一行交给它，它会按照 `INSTALL.md` 安装。
 

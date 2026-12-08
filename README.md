@@ -43,7 +43,8 @@ done. Every unit comes as a built artifact from the package host; nothing is bui
 `nightly` channel, the newest head of every main branch, is published for now.
 
 Afterwards `bmo extension list` and `bmo extension add <name>` add an extension, and `bmo upgrade` moves BMO to the
-channel's newest.
+channel's newest. A machine on 1.0.0-beta.3, built from source or from the package, moves to 1.0.0-beta.4 by
+[`UPGRADE.md`](UPGRADE.md), which also shows how to run your own build of a few services on a prebuilt install.
 
 A coding agent can do all of it for you: open Claude Code or Codex on the machine and hand it this one line, and it
 follows `INSTALL.md`.

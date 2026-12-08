@@ -1,4 +1,4 @@
-# This repository holds the structure of the set, its index, and the install runbook with its presets.
+# This repository holds the structure of the set, its index, and the install and upgrade runbooks with its presets.
 # Every unit is a repository of its own in the folders below, never tracked here.
 /*
 !/.gitignore
@@ -7,6 +7,7 @@
 !/README.*.md
 !/STRUCTURE.md
 !/INSTALL.md
+!/UPGRADE.md
 !/presets.toml
 !/docs/
 !/tools/

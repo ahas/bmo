@@ -129,7 +129,8 @@ has as a question (`?`). On its way it:
 Where it stops at a question, the guided install has nothing more to read and ends; step 5 gives the values. Where
 it stops because the first chat agent cannot answer, Claude Code is not signed in for this user: ask the person to
 sign it in (in Claude Code they type `! claude` in the prompt and sign in with `/login`, the one step only they can
-do), then run the same command again.
+do), then run `bmo install --nightly` again with nothing piped to it: it goes on with the install chosen the first
+time and asks no question of it again.
 
 ## 5. Give the values only the person has
 
@@ -185,8 +186,8 @@ a secret. The inputs an install asks for are these; each line's `detail` says th
 
 Never invent a value. Where the person does not know one, tell them where `detail` says it is found.
 
-Once every value is kept, run the same guided install of step 4 again: it goes on where it stopped, the
-extensions among it.
+Once every value is kept, run `bmo install --nightly` again with nothing piped to it: it goes on where it stopped
+with the install chosen the first time, the extensions picked then among it, and asks no question of them again.
 
 ### What the install does, in order
 
@@ -270,11 +271,13 @@ These hold for every install, and a program that packages BMO for one person's c
   only on the person's approval for that one repository, and none of its jobs or workers ever does. Add one yourself
   only while you are installing, before BMO answers.
 - **See how it stands:** `"$installer" install --status --from "$channel"`.
-- **Install a fix of your own on top of an upstream commit,** where an upstream commit cannot build on this
-  machine: fix it in that repository's checkout and put it live by hand with
-  `bmo-testbed deploy --commit <your commit> --local-commit`, which says so on a warning because no remote holds
-  it. The install then finds that repository's deploy tree standing and leaves it as it is, and goes on with the
-  rest. Take the fix upstream as soon as you can: a release laid that way is lost with the disk.
+- **Run a build of your own of a service,** a fix or a change of yours: clone that repository with the base
+  libraries beside it into a folder of your own, never under the install's `install/index`, put your commit live with
+  `bmo-testbed deploy --commit <your commit> --local-commit`, which says so on a warning because no remote holds it,
+  then `bmo-testbed install --hold <repository> --from "$channel"`, so the install and `bmo upgrade` leave your build
+  live instead of laying the channel's artifact over it. `--unhold` and `bmo upgrade` put the channel's release back.
+  `UPGRADE.md`, road C, walks through it. Take a fix upstream as soon as you can: a release laid that way is lost
+  with the disk.
 - **Back up:** nothing is backed up until `~/.local/share/bmo/data/env/backup.toml` stands; until it does the
   backup's own unit says so once an hour and ends well, so no failed unit stands on a new machine
   (bmo-testbed's `docs/backup.md`, 「The settings」).
@@ -282,6 +285,8 @@ These hold for every install, and a program that packages BMO for one person's c
   channel the install came from, the testbed first; `sudo apt-get update && sudo apt-get install bmo` moves the
   package itself. It restarts every service, BMO's agents among them, so run it yourself in a terminal, never from
   inside BMO.
+- **Move a machine from 1.0.0-beta.3:** `UPGRADE.md` gives the roads, from source and onto the package, and what
+  carries over.
 
 ## When something fails
 
