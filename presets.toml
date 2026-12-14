@@ -93,6 +93,13 @@ name = "bmo-agency"
 folder = "services/agency"
 url = "https://github.com/ahas/bmo-agency.git"
 
+# The job pipeline as a program of its own beside agency's server. No preset installs it yet: agency still runs
+# the pipeline in its own process unless its settings send the jobs' routes to this program's port.
+[[repository]]
+name = "bmo-pipeline"
+folder = "services/pipeline"
+url = "https://github.com/ahas/bmo-pipeline.git"
+
 [[repository]]
 name = "bmo-receiver"
 folder = "services/receiver"
