@@ -93,8 +93,8 @@ name = "bmo-agency"
 folder = "services/agency"
 url = "https://github.com/ahas/bmo-agency.git"
 
-# The job pipeline as a program of its own beside agency's server. No preset installs it yet: agency still runs
-# the pipeline in its own process unless its settings send the jobs' routes to this program's port.
+# The job pipeline, which carries each job through its stages as a program of its own beside agency's server.
+# Agency's settings send the jobs' routes to its port, so every preset that installs agency installs it after it.
 [[repository]]
 name = "bmo-pipeline"
 folder = "services/pipeline"
@@ -233,6 +233,7 @@ units = [
   "bmo-brain",
   "bmo-cache-warmer",
   "bmo-agency",
+  "bmo-pipeline",
   "bmo-receiver",
   "bmo-gate",
   "bmo-persona",
@@ -268,6 +269,7 @@ units = [
   "bmo-brain",
   "bmo-cache-warmer",
   "bmo-agency",
+  "bmo-pipeline",
   "bmo-receiver",
   "bmo-gate",
   "bmo-persona",

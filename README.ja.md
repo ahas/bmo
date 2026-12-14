@@ -78,6 +78,7 @@ https://bmo.ahas.io/install.md を読んで、このマシンに BMO をイン�
 | `services/mail` | [bmo-mail](https://github.com/ahas/bmo-mail) | 各アカウントのメールボックス上のメールサービス |
 | `services/node` | [bmo-node](https://github.com/ahas/bmo-node) | マシン一覧とハードウェアモニター |
 | `services/note` | [bmo-note](https://github.com/ahas/bmo-note) | BlockSuite エディタのノート、AFFiNE のフォーク |
+| `services/pipeline` | [bmo-pipeline](https://github.com/ahas/bmo-pipeline) | ジョブパイプライン: 各ジョブを段階ごとに進める、agency サーバーの隣のプログラム |
 | `services/pocket` | [bmo-pocket](https://github.com/ahas/bmo-pocket) | ツールホスト、ツール一覧、ツール SDK |
 | `services/receiver` | [bmo-receiver](https://github.com/ahas/bmo-receiver) | チャットレシーバー：ルーム、ルール、会話ウィンドウ、ターン、起動 |
 | `services/remote` | [bmo-remote](https://github.com/ahas/bmo-remote) | コンソールの裏にあるターミナルセッションとリモートデスクトップ |

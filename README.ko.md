@@ -78,6 +78,7 @@ https://bmo.ahas.io/install.md 를 읽고 이 컴퓨터에 BMO를 설치해 줘.
 | `services/mail` | [bmo-mail](https://github.com/ahas/bmo-mail) | 계정 메일함 위의 메일 서비스 |
 | `services/node` | [bmo-node](https://github.com/ahas/bmo-node) | 머신 목록과 하드웨어 모니터 |
 | `services/note` | [bmo-note](https://github.com/ahas/bmo-note) | BlockSuite 편집기 기반 노트, AFFiNE의 포크 |
+| `services/pipeline` | [bmo-pipeline](https://github.com/ahas/bmo-pipeline) | 잡 파이프라인: 각 잡을 단계별로 진행시키는, agency 서버 옆의 프로그램 |
 | `services/pocket` | [bmo-pocket](https://github.com/ahas/bmo-pocket) | 도구 호스트, 도구 목록, 도구 SDK |
 | `services/receiver` | [bmo-receiver](https://github.com/ahas/bmo-receiver) | 채팅 리시버: 방, 규칙, 대화 창, 턴, 깨우기 |
 | `services/remote` | [bmo-remote](https://github.com/ahas/bmo-remote) | 콘솔 뒤의 터미널 세션과 원격 데스크톱 |

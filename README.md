@@ -89,6 +89,7 @@ Read https://bmo.ahas.io/install.md and install BMO on this machine.
 | `services/mail` | [bmo-mail](https://github.com/ahas/bmo-mail) | Mail as a service over the accounts' mailboxes |
 | `services/node` | [bmo-node](https://github.com/ahas/bmo-node) | The list of machines and the hardware monitor |
 | `services/note` | [bmo-note](https://github.com/ahas/bmo-note) | Notes on the BlockSuite editor, a fork of AFFiNE |
+| `services/pipeline` | [bmo-pipeline](https://github.com/ahas/bmo-pipeline) | The job pipeline: each job carried through its stages, a program beside agency's server |
 | `services/pocket` | [bmo-pocket](https://github.com/ahas/bmo-pocket) | The tool host, the toolbook and the tool SDK |
 | `services/receiver` | [bmo-receiver](https://github.com/ahas/bmo-receiver) | The chat receiver: rooms, rules, windows, the turn and the wake |
 | `services/remote` | [bmo-remote](https://github.com/ahas/bmo-remote) | Terminal sessions and the remote desktop behind the console |

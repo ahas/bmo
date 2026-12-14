@@ -78,6 +78,7 @@ bmo install --nightly
 | `services/mail` | [bmo-mail](https://github.com/ahas/bmo-mail) | 基于各账号邮箱的邮件服务 |
 | `services/node` | [bmo-node](https://github.com/ahas/bmo-node) | 机器列表与硬件监控 |
 | `services/note` | [bmo-note](https://github.com/ahas/bmo-note) | 基于 BlockSuite 编辑器的笔记，AFFiNE 的分支 |
+| `services/pipeline` | [bmo-pipeline](https://github.com/ahas/bmo-pipeline) | 作业流水线：按阶段推进每个作业，是 agency 服务器旁的独立程序 |
 | `services/pocket` | [bmo-pocket](https://github.com/ahas/bmo-pocket) | 工具宿主、工具目录与工具 SDK |
 | `services/receiver` | [bmo-receiver](https://github.com/ahas/bmo-receiver) | 聊天接收方：房间、规则、对话窗口、轮次与唤醒 |
 | `services/remote` | [bmo-remote](https://github.com/ahas/bmo-remote) | 控制台背后的终端会话与远程桌面 |
