@@ -42,6 +42,32 @@ A unit reaches another only through what that unit publishes: its HTTP API, even
 command. Only a base library or a service's published client is imported. What differs per unit stands in
 that unit: a shared mechanism gives the default, the unit gives the policy.
 
+### The core
+
+Nine services every BMO runs. Everything else plugs in and can be left out, stood elsewhere or replaced.
+
+| Core service | Why it is core |
+|---|---|
+| `bmo-web` (console) | Decides who signs in and who may do what; every service asks it about its own key and about people. |
+| `bmo-receiver` (rooms) | Where people and BMO exchange words. |
+| `bmo-agency` (agents) | Runs every conversation and every job. |
+| `bmo-brain` (memory) | Agents read and write memory there, and the rooms call it as a required setting. |
+| `bmo-job` (to-dos) | Keeps the items and the questions. |
+| `bmo-pipeline` | Carries a job through its stages; without it no job moves. |
+| `bmo-gate` | The rooms call it as a required setting. |
+| `bmo-secret` | The console server calls it as a required setting. |
+| `bmo-pocket` (tool host) | Holds and runs the agents' tools. |
+
+- The core is a list and a rule. Each core service keeps its own repository, process, store and port, and they
+  speak through their published APIs alone.
+- Core services may know one another, and a plugged service may know the core.
+- The core names no plugged service and no kind of one, in code or in settings.
+- Plugged services do not know one another. `bmo-project` is a plugged service.
+- `bmo-cli` and `bmo-testbed` install and deploy the set, and `bmo-persona` is content; none of the three is
+  counted as a core service.
+- The code is still moving to this rule: some names of plugged services stand in the core today, and an
+  install of the core alone does not finish yet.
+
 ## A turn
 
 ```mermaid
