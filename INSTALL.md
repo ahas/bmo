@@ -33,7 +33,7 @@ Ask the person one question, offering the three installs in one line each, in th
 |---|---|
 | Basic | The core of one person's BMO: the console, the agents, memory, jobs, web reading, reports and vision |
 | All-in-one | Everything public: every unit the set ships, both chat services and the machines' and cards' units. Offered only once the channel carries every unit it names; the guided install says where it does not yet |
-| Custom | Basic, plus the extensions the person picks, such as `bmo-research`, `bmo-note` or `bmo-calendar` |
+| Custom | Basic, plus the extensions the person picks, such as `bmo-research`, `bmo-project`, `bmo-note` or `bmo-calendar` |
 
 For Basic and Custom, ask in the same message where they will talk to BMO: the web console only, Telegram
 (`bmo-telegram`) or Discord (`bmo-discord`). All-in-one installs both.
@@ -266,10 +266,10 @@ These hold for every install, and a program that packages BMO for one person's c
 
 - **Continue a stopped install:** run the same guided install again.
 - **Add an extension:** `bmo extension list` lists every extension the channel carries, the installed ones marked,
-  and `bmo extension add <name>…` adds each, for example `bmo-research`, asking each value it waits for as the guided
-  install does. Once BMO runs on the machine, this is BMO's own work, the supervisor's alone: it adds an extension
-  only on the person's approval for that one repository, and none of its jobs or workers ever does. Add one yourself
-  only while you are installing, before BMO answers.
+  and `bmo extension add <name>…` adds each, for example `bmo-research` or `bmo-project`, asking each value it
+  waits for as the guided install does. Once BMO runs on the machine, this is BMO's own work, the supervisor's alone:
+  it adds an extension only on the person's approval for that one repository, and none of its jobs or workers ever
+  does. Add one yourself only while you are installing, before BMO answers.
 - **See how it stands:** `"$installer" install --status --from "$channel"`.
 - **Run a build of your own of a service,** a fix or a change of yours: clone that repository with the base
   libraries beside it into a folder of your own, never under the install's `install/index`, put your commit live with

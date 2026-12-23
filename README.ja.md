@@ -32,7 +32,7 @@ sudo apt-get update && sudo apt-get install -y bmo
 bmo install --nightly
 ```
 
-ガイド付きインストールは、どのインストールにするかを尋ねます。ベーシック(コンソール、エージェント、記憶、ジョブ、ウェブ読み取り、レポート、ビジョン)、オールインワン(すべてのユニット)、カスタム(ベーシックに選んだ拡張を加える)から選び、BMO とどこで話すかも選びます。sudo は一度だけ求め、あなたにしかない値だけを尋ね、終わるとコンソールのアドレスを伝えます。すべてのユニットはパッケージサーバーからビルド済みのアーティファクトとして届くので、マシン上では何もビルドしません。いまは各リポジトリの最新の main を集めた `nightly` チャンネルだけが公開されています。
+ガイド付きインストールは、どのインストールにするかを尋ねます。ベーシック(コンソール、エージェント、記憶、ジョブ、ウェブ読み取り、レポート、ビジョン)、オールインワン(すべてのユニット)、カスタム(ベーシックに `bmo-project` などの選んだ拡張を加える)から選び、BMO とどこで話すかも選びます。sudo は一度だけ求め、あなたにしかない値だけを尋ね、終わるとコンソールのアドレスを伝えます。すべてのユニットはパッケージサーバーからビルド済みのアーティファクトとして届くので、マシン上では何もビルドしません。いまは各リポジトリの最新の main を集めた `nightly` チャンネルだけが公開されています。
 
 インストール後は `bmo extension list` と `bmo extension add <名前>` で拡張を加え、`bmo upgrade` でチャンネルの最新に上げます。1.0.0-beta.3 のマシンは、ソースからビルドしたものもパッケージで入れたものも [`UPGRADE.md`](UPGRADE.md) に従って 1.0.0-beta.4 に上げます。プリビルトのインストールで一部のサービスだけ自分でビルドして使う方法もそこにあります。
 
@@ -80,6 +80,7 @@ https://bmo.ahas.io/install.md を読んで、このマシンに BMO をイン�
 | `services/note` | [bmo-note](https://github.com/ahas/bmo-note) | BlockSuite エディタのノート、AFFiNE のフォーク |
 | `services/pipeline` | [bmo-pipeline](https://github.com/ahas/bmo-pipeline) | ジョブパイプライン: 各ジョブを段階ごとに進める、agency サーバーの隣のプログラム |
 | `services/pocket` | [bmo-pocket](https://github.com/ahas/bmo-pocket) | ツールホスト、ツール一覧、ツール SDK |
+| `services/project` | [bmo-project](https://github.com/ahas/bmo-project) | ひとつの仕事を進めるための場所：リンク、目標、課題、ワーカー、キュー、ルーム |
 | `services/receiver` | [bmo-receiver](https://github.com/ahas/bmo-receiver) | チャットレシーバー：ルーム、ルール、会話ウィンドウ、ターン、起動 |
 | `services/remote` | [bmo-remote](https://github.com/ahas/bmo-remote) | コンソールの裏にあるターミナルセッションとリモートデスクトップ |
 | `services/research` | [bmo-research](https://github.com/ahas/bmo-research) | 文書として残るリサーチ |
@@ -92,6 +93,7 @@ https://bmo.ahas.io/install.md を読んで、このマシンに BMO をイン�
 | `services/voc` | [bmo-voc](https://github.com/ahas/bmo-voc) | お客様の声：メーカーへ送るバグ報告と提案 |
 | `services/voice` | [bmo-voice](https://github.com/ahas/bmo-voice) | 音声エンジン：音声ノードでの学習済みの声と合成 |
 | `services/web` | [bmo-web](https://github.com/ahas/bmo-web) | コンソール：アカウントサービス、言語パック、画面 |
+| `services/writer` | [bmo-writer](https://github.com/ahas/bmo-writer) | 会社独自の書式で文書を作成する。準備中で、コードはまだない |
 | `tools/bmo-ear` | [bmo-ear](https://github.com/ahas/bmo-ear) | 聞くこと：保存された音声ファイルをGPUノードで文字起こし |
 | `tools/privacy-scan` | このリポジトリ | スクリプト1本：チェックアウトとその履歴の個人情報スキャン |
 

@@ -170,6 +170,11 @@ folder = "services/research"
 url = "https://github.com/ahas/bmo-research.git"
 features = ["research"]
 
+[[repository]]
+name = "bmo-project"
+folder = "services/project"
+url = "https://github.com/ahas/bmo-project.git"
+
 # An operator's: the machines, the cards, the voice, the face and the customers' voice.
 [[repository]]
 name = "bmo-node"

@@ -32,7 +32,7 @@ sudo apt-get update && sudo apt-get install -y bmo
 bmo install --nightly
 ```
 
-引导式安装会问你要哪种安装：基础（控制台、智能体、记忆、作业、网页读取、报告、视觉）、全合一（所有单元）或自定义（基础加上你挑选的扩展），以及你要在哪里和 BMO 对话。它只请求一次 sudo，只向你索取只有你才有的值，完成后告诉你控制台的地址。所有单元都以构建好的制品从软件包服务器获取，你的机器上不构建任何东西。目前只发布了汇集各仓库最新 main 的 `nightly` 频道。
+引导式安装会问你要哪种安装：基础（控制台、智能体、记忆、作业、网页读取、报告、视觉）、全合一（所有单元）或自定义（基础加上你挑选的扩展，例如 `bmo-project`），以及你要在哪里和 BMO 对话。它只请求一次 sudo，只向你索取只有你才有的值，完成后告诉你控制台的地址。所有单元都以构建好的制品从软件包服务器获取，你的机器上不构建任何东西。目前只发布了汇集各仓库最新 main 的 `nightly` 频道。
 
 安装后，用 `bmo extension list` 和 `bmo extension add <名称>` 添加扩展，用 `bmo upgrade` 升级到频道的最新版本。运行 1.0.0-beta.3 的机器，无论是从源码构建还是用软件包安装的，都按 [`UPGRADE.md`](UPGRADE.md) 升级到 1.0.0-beta.4；在预构建安装上只自己构建部分服务的方法也在那里。
 
@@ -80,6 +80,7 @@ bmo install --nightly
 | `services/note` | [bmo-note](https://github.com/ahas/bmo-note) | 基于 BlockSuite 编辑器的笔记，AFFiNE 的分支 |
 | `services/pipeline` | [bmo-pipeline](https://github.com/ahas/bmo-pipeline) | 作业流水线：按阶段推进每个作业，是 agency 服务器旁的独立程序 |
 | `services/pocket` | [bmo-pocket](https://github.com/ahas/bmo-pocket) | 工具宿主、工具目录与工具 SDK |
+| `services/project` | [bmo-project](https://github.com/ahas/bmo-project) | 推进一项事业的空间：链接、目标、议题、工作者、队列与房间 |
 | `services/receiver` | [bmo-receiver](https://github.com/ahas/bmo-receiver) | 聊天接收方：房间、规则、对话窗口、轮次与唤醒 |
 | `services/remote` | [bmo-remote](https://github.com/ahas/bmo-remote) | 控制台背后的终端会话与远程桌面 |
 | `services/research` | [bmo-research](https://github.com/ahas/bmo-research) | 以文档形式留存的调研 |
@@ -92,6 +93,7 @@ bmo install --nightly
 | `services/voc` | [bmo-voc](https://github.com/ahas/bmo-voc) | 客户之声：发给制造方的缺陷报告与建议 |
 | `services/voice` | [bmo-voice](https://github.com/ahas/bmo-voice) | 语音引擎：语音节点上训练好的声音与合成 |
 | `services/web` | [bmo-web](https://github.com/ahas/bmo-web) | 控制台：账号服务、语言包与各个界面 |
+| `services/writer` | [bmo-writer](https://github.com/ahas/bmo-writer) | 按公司自有格式撰写文档；筹备中，尚无代码 |
 | `tools/bmo-ear` | [bmo-ear](https://github.com/ahas/bmo-ear) | 听写：在 GPU 节点上转写保存的语音文件 |
 | `tools/privacy-scan` | 本仓库 | 一个脚本：检查检出及其历史中的个人信息 |
 

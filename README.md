@@ -37,10 +37,10 @@ bmo install --nightly
 ```
 
 The guided install asks which install you want — Basic (the console, the agents, memory, jobs, web reading, reports
-and vision), All-in-one (every unit the set ships) or Custom (Basic plus the extensions you pick) — and where you will
-talk to BMO, asks for sudo once and for the values only you have, and tells you the console's address when it is
-done. Every unit comes as a built artifact from the package host; nothing is built on your machine. Only the
-`nightly` channel, the newest head of every main branch, is published for now.
+and vision), All-in-one (every unit the set ships) or Custom (Basic plus the extensions you pick, such as
+`bmo-project`) — and where you will talk to BMO, asks for sudo once and for the values only you have, and tells you
+the console's address when it is done. Every unit comes as a built artifact from the package host; nothing is built on
+your machine. Only the `nightly` channel, the newest head of every main branch, is published for now.
 
 Afterwards `bmo extension list` and `bmo extension add <name>` add an extension, and `bmo upgrade` moves BMO to the
 channel's newest. A machine on 1.0.0-beta.3, built from source or from the package, moves to 1.0.0-beta.4 by
@@ -91,6 +91,7 @@ Read https://bmo.ahas.io/install.md and install BMO on this machine.
 | `services/note` | [bmo-note](https://github.com/ahas/bmo-note) | Notes on the BlockSuite editor, a fork of AFFiNE |
 | `services/pipeline` | [bmo-pipeline](https://github.com/ahas/bmo-pipeline) | The job pipeline: each job carried through its stages, a program beside agency's server |
 | `services/pocket` | [bmo-pocket](https://github.com/ahas/bmo-pocket) | The tool host, the toolbook and the tool SDK |
+| `services/project` | [bmo-project](https://github.com/ahas/bmo-project) | The space one undertaking is carried on in: its links, goals, issues, workers, queue and room |
 | `services/receiver` | [bmo-receiver](https://github.com/ahas/bmo-receiver) | The chat receiver: rooms, rules, windows, the turn and the wake |
 | `services/remote` | [bmo-remote](https://github.com/ahas/bmo-remote) | Terminal sessions and the remote desktop behind the console |
 | `services/research` | [bmo-research](https://github.com/ahas/bmo-research) | Research runs filed as documents |
@@ -103,6 +104,7 @@ Read https://bmo.ahas.io/install.md and install BMO on this machine.
 | `services/voc` | [bmo-voc](https://github.com/ahas/bmo-voc) | The customers' voice: bug reports and suggestions sent to the maker |
 | `services/voice` | [bmo-voice](https://github.com/ahas/bmo-voice) | The voice engine: trained voices and synthesis on the voice nodes |
 | `services/web` | [bmo-web](https://github.com/ahas/bmo-web) | The console: the account service, the language packs and the screens |
+| `services/writer` | [bmo-writer](https://github.com/ahas/bmo-writer) | Documents written in a company's own format; in preparation, no code yet |
 | `tools/bmo-ear` | [bmo-ear](https://github.com/ahas/bmo-ear) | Listening: a saved voice file transcribed on a GPU node |
 | `tools/privacy-scan` | this repository | One script: the privacy scan of a checkout and its history |
 

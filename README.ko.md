@@ -32,7 +32,7 @@ sudo apt-get update && sudo apt-get install -y bmo
 bmo install --nightly
 ```
 
-안내형 설치는 어떤 설치를 원하는지 묻습니다. 기본(콘솔, 에이전트, 기억, 잡, 웹 읽기, 보고서, 비전), 올인원(모든 유닛), 커스텀(기본에 고른 익스텐션을 더함) 중에서 고르고, BMO와 어디서 대화할지도 고릅니다. sudo는 한 번만 묻고, 당신만 가진 값만 물은 뒤, 끝나면 콘솔 주소를 알려 줍니다. 모든 유닛은 패키지 서버에서 빌드된 아티팩트로 받으므로 내 컴퓨터에서는 아무것도 빌드하지 않습니다. 지금은 모든 저장소의 최신 main을 담은 `nightly` 채널만 공개되어 있습니다.
+안내형 설치는 어떤 설치를 원하는지 묻습니다. 기본(콘솔, 에이전트, 기억, 잡, 웹 읽기, 보고서, 비전), 올인원(모든 유닛), 커스텀(기본에 `bmo-project` 같은 익스텐션을 골라 더함) 중에서 고르고, BMO와 어디서 대화할지도 고릅니다. sudo는 한 번만 묻고, 당신만 가진 값만 물은 뒤, 끝나면 콘솔 주소를 알려 줍니다. 모든 유닛은 패키지 서버에서 빌드된 아티팩트로 받으므로 내 컴퓨터에서는 아무것도 빌드하지 않습니다. 지금은 모든 저장소의 최신 main을 담은 `nightly` 채널만 공개되어 있습니다.
 
 설치한 뒤에는 `bmo extension list`와 `bmo extension add <이름>`으로 익스텐션을 더하고, `bmo upgrade`로 채널의 최신 버전으로 올립니다. 1.0.0-beta.3을 쓰는 컴퓨터는 소스로 빌드했든 패키지로 설치했든 [`UPGRADE.md`](UPGRADE.md)를 따라 1.0.0-beta.4로 올립니다. 프리빌트 설치에서 서비스 몇 개만 직접 빌드해 쓰는 법도 거기 있습니다.
 
@@ -80,6 +80,7 @@ https://bmo.ahas.io/install.md 를 읽고 이 컴퓨터에 BMO를 설치해 줘.
 | `services/note` | [bmo-note](https://github.com/ahas/bmo-note) | BlockSuite 편집기 기반 노트, AFFiNE의 포크 |
 | `services/pipeline` | [bmo-pipeline](https://github.com/ahas/bmo-pipeline) | 잡 파이프라인: 각 잡을 단계별로 진행시키는, agency 서버 옆의 프로그램 |
 | `services/pocket` | [bmo-pocket](https://github.com/ahas/bmo-pocket) | 도구 호스트, 도구 목록, 도구 SDK |
+| `services/project` | [bmo-project](https://github.com/ahas/bmo-project) | 일 하나를 이어 가는 공간: 링크, 목표, 이슈, 워커, 대기열, 방 |
 | `services/receiver` | [bmo-receiver](https://github.com/ahas/bmo-receiver) | 채팅 리시버: 방, 규칙, 대화 창, 턴, 깨우기 |
 | `services/remote` | [bmo-remote](https://github.com/ahas/bmo-remote) | 콘솔 뒤의 터미널 세션과 원격 데스크톱 |
 | `services/research` | [bmo-research](https://github.com/ahas/bmo-research) | 문서로 남는 리서치 |
@@ -92,6 +93,7 @@ https://bmo.ahas.io/install.md 를 읽고 이 컴퓨터에 BMO를 설치해 줘.
 | `services/voc` | [bmo-voc](https://github.com/ahas/bmo-voc) | 고객의 소리: 제조사에게 보내는 버그 신고와 건의 |
 | `services/voice` | [bmo-voice](https://github.com/ahas/bmo-voice) | 음성 엔진: 음성 노드에서의 학습된 목소리와 합성 |
 | `services/web` | [bmo-web](https://github.com/ahas/bmo-web) | 콘솔: 계정 서비스, 언어 팩, 화면 |
+| `services/writer` | [bmo-writer](https://github.com/ahas/bmo-writer) | 회사 고유 양식의 문서 작성. 준비 중이며 아직 코드가 없음 |
 | `tools/bmo-ear` | [bmo-ear](https://github.com/ahas/bmo-ear) | 듣기: 저장된 음성 파일을 GPU 노드에서 받아쓰기 |
 | `tools/privacy-scan` | 이 저장소 | 스크립트 하나: 체크아웃과 그 이력의 개인정보 검사 |
 
