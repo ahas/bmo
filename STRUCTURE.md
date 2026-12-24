@@ -65,8 +65,7 @@ Nine services every BMO runs. Everything else plugs in and can be left out, stoo
 - Plugged services do not know one another. `bmo-project` is a plugged service.
 - `bmo-cli` and `bmo-testbed` install and deploy the set, and `bmo-persona` is content; none of the three is
   counted as a core service.
-- The code is still moving to this rule: some names of plugged services stand in the core today, and an
-  install of the core alone does not finish yet.
+- The `core` preset (`presets.toml`) installs the nine, with `bmo-cli`, `bmo-testbed` and `bmo-persona`.
 
 ## A turn
 

@@ -144,10 +144,10 @@ channel=https://pkg.ahas.io/units/nightly
 ```
 
 Name the install the person chose: `basic` for Basic and Custom, `all-in-one` for All-in-one. The presets an
-operator installs by hand are `server` (one person's set on a machine with no desktop), `personal` (the same and
-the remote desktop, which needs a GNOME session on the machine), `team` and `operator`; each repository of a
-preset is asked for its own needs, so the desktopless machine takes `server` rather than stopping on a program
-only the remote desktop wants. Where the guided
+operator installs by hand are `core` (the core services alone, `STRUCTURE.md`, 「The core」), `server` (one person's
+set on a machine with no desktop), `personal` (the same and the remote desktop, which needs a GNOME session on the
+machine), `team` and `operator`; each repository of a preset is asked for its own needs, so the desktopless machine
+takes `server` rather than stopping on a program only the remote desktop wants. Where the guided
 install stopped while adding an extension (its last line said it was adding one), run
 `"$installer" install --add <extension> --from "$channel"` instead. Every step prints one
 JSON line, `step`, `status`, `detail` and `next`; read every line and act on its status:

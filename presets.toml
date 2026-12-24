@@ -168,7 +168,6 @@ url = "https://github.com/ahas/bmo-review.git"
 name = "bmo-research"
 folder = "services/research"
 url = "https://github.com/ahas/bmo-research.git"
-features = ["research"]
 
 [[repository]]
 name = "bmo-project"
@@ -180,7 +179,6 @@ url = "https://github.com/ahas/bmo-project.git"
 name = "bmo-node"
 folder = "services/node"
 url = "https://github.com/ahas/bmo-node.git"
-features = ["monitor"]
 
 [[repository]]
 name = "bmo-arbiter"
@@ -211,7 +209,6 @@ url = "https://github.com/ahas/bmo-voc.git"
 name = "bmo-cache-siren"
 folder = "services/cache-siren"
 url = "https://github.com/ahas/bmo-cache-siren.git"
-features = ["siren"]
 
 [[repository]]
 name = "bmo-theater"
@@ -223,12 +220,10 @@ name = "jake"
 folder = "services/jake"
 url = "https://github.com/ahas/jake.git"
 
-# The basic install a package installs (docs of bmo-testbed, 「Unit artifacts」): the core, and the units
-# recommended beside it for one person's BMO, web reading, reports and vision, every one shipped as an artifact. The
-# chat services and everything else are extensions added after it (`bmo install --add`).
-[preset.basic]
-summary = "One person's BMO: the core, with web reading, reports and vision beside it."
-clone = []
+# The nine core services (STRUCTURE.md, 「The core」), the two verbs that install and deploy them and the persona.
+[preset.core]
+summary = "The core alone: the console, rooms, agents, memory, jobs, the gate, secrets and the tool host."
+clone = ["bmo-chat", "bmo-text", "bmo-ui", "bmo-app-sdk", "bmo-skills"]
 units = [
   "bmo-cli",
   "bmo-pocket",
@@ -237,16 +232,23 @@ units = [
   "bmo-web",
   "bmo-job",
   "bmo-brain",
-  "bmo-cache-warmer",
   "bmo-agency",
   "bmo-pipeline",
   "bmo-receiver",
   "bmo-gate",
   "bmo-persona",
-  "bmo-explorer",
-  "bmo-artifact",
-  "bmo-eye",
 ]
+features = []
+
+# The basic install a package installs (docs of bmo-testbed, 「Unit artifacts」): the core, and the units
+# recommended beside it for one person's BMO, web reading, reports and vision, every one shipped as an artifact. The
+# chat services and everything else are extensions added after it (`bmo install --add`).
+[preset.basic]
+summary = "One person's BMO: the core, with web reading, reports and vision beside it."
+extends = "core"
+# The artifact service builds against the node service's published client.
+clone = ["bmo-node"]
+units = ["bmo-cache-warmer", "bmo-explorer", "bmo-artifact", "bmo-eye"]
 features = []
 
 # Everything public, as the operator's install holds it: the all-in-one install a package offers.
