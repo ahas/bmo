@@ -6,8 +6,9 @@ everything below yourself. Read it whole before the first command.
 
 BMO is installed from its package: the `bmo` package from BMO's APT repository, whose guided install lays the chosen
 install down from the package host's channel, every repository as a built artifact, with nothing cloned or built on
-this machine (bmo-testbed's `docs/artifacts.md`). The channel is `nightly`, the newest head of every main branch: no
-stable release is published yet.
+this machine (bmo-testbed's `docs/artifacts.md`). The channel below is `nightly`, the newest head of every main branch.
+The newest release stands in the `stable` channel: where the person asks for it, write `stable` for `nightly` in the
+addresses below and run `bmo install` without `--nightly`.
 
 ## How you work
 
