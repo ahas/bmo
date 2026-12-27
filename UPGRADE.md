@@ -35,6 +35,54 @@ Two files are written again on every install: the console's features file under 
 Each service's deployment takes the backup its repository declares before the new release goes live. Where you
 keep backups of the data root and the databases yourself, take one before you start.
 
+## If you changed the source
+
+Read this first where any repository of your install carries commits of your own. An upgrade puts the 1.0.0-beta.4
+release live, not your changes: it moves each checkout to the release tag whatever branch it stands on, and
+deploys that. Your commits stay in your repository, on their branch, but they are no longer what runs.
+
+1. **Bring your change onto 1.0.0-beta.4,** in each repository you changed, and settle the conflicts:
+
+   ```sh
+   cd ~/bmo/services/web
+   git fetch https://github.com/ahas/bmo-web.git tag v1.0.0-beta.4
+   git checkout main
+   git merge v1.0.0-beta.4
+   ```
+
+   A fork needs the tag from the original repository, as here, since `upgrade` moves a checkout to the newest
+   release tag it holds.
+
+2. **Hold each service you changed** before anything is upgraded, so the install and the upgrade leave your build
+   live. 1.0.0-beta.3's testbed holds nothing, so use the new one: on road A after its step 3, on road B after its
+   step 1.
+
+   ```sh
+   # road A
+   bmo-testbed install --hold bmo-web --index ~/bmo
+   # road B
+   /usr/lib/bmo/bmo-testbed install --hold bmo-web --from https://pkg.ahas.io/units/stable
+   ```
+
+3. **Look before you move:** on road A, `bmo-testbed upgrade --index ~/bmo --dry-run` prints every checkout it would
+   move and every service it would deploy, and names each held one. It fetches nothing, so run
+   `git fetch --tags origin` in the checkouts first.
+
+4. **Deploy your merged build** once the rest is at 1.0.0-beta.4, from the repository's folder, and leave it held:
+
+   ```sh
+   bmo-testbed deploy --commit "$(git rev-parse HEAD)" --local-commit --message "my build of bmo-web"
+   ```
+
+A held service still at 1.0.0-beta.3 beside a set at 1.0.0-beta.4 is not a combination that was tested, so do step 4
+soon after the upgrade.
+
+**The base libraries cannot be held** (`bmo-app-sdk`, `bmo-chat`, `bmo-text`, `bmo-ui`). A build reads each one at the
+head of its main branch, never at the commit its folder stands at. A change of yours in one reaches a build only where
+your main holds everything the remote's main holds and your commits on top, so run `git fetch origin` and
+`git merge origin/main` on that main first. Where the two have parted, each with commits the other lacks, every
+deployment that builds on the library is refused until they are merged.
+
 ## A. Build from source again
 
 Your checkouts stand under `~/bmo`, and `bmo-testbed` under `~/.local/bin`. 1.0.0-beta.3's testbed cannot move the
@@ -72,9 +120,9 @@ install by itself, so its new release goes live first, built here.
    `jq -r .commit ~/.local/share/bmo-testbed/deployed.json` then names the commit of the tag, the one
    `git rev-parse HEAD` prints.
 
-4. **What 1.0.0-beta.4 adds to the install:** the secret store `bmo-secret`, which the core runs on from this
-   release. The install verb, run on your own preset, clones what is missing and deploys what has no release yet,
-   and leaves every service already deployed as it stands:
+4. **What 1.0.0-beta.4 adds to the install:** the secret store `bmo-secret` and the job pipeline `bmo-pipeline`,
+   which the core runs on from this release. The install verb, run on your own preset, clones what is missing and
+   deploys what has no release yet, and leaves every service already deployed as it stands:
 
    ```sh
    state=~/.local/share/bmo/data/install/preset.json
@@ -93,9 +141,10 @@ install by itself, so its new release goes live first, built here.
    ```
 
    It fetches every checkout of the install, moves each to its newest release tag, and deploys each service whose
-   live release differs, one at a time, waiting for each to go quiet first. A checkout with changes not committed,
-   or on a branch other than its main branch, stops it before anything is deployed; its line names which. Commit or
-   put such work aside, then run it again.
+   live release differs, one at a time. A checkout with changes not committed stops it before anything is deployed;
+   its line names which. Commit or put such work aside, then run it again. A checkout on a branch of your own does
+   not stop it: it is moved to the tag as well, and your commits go out of the live release (「If you changed the
+   source」).
 
 6. **Check:** run step 4's install command again. Every line ends `ok`, the verifications among them, and
    `bmo-testbed install --status --index ~/bmo` names every repository live.
@@ -124,7 +173,8 @@ its preset, its data and its settings; the checkouts under `~/bmo` are left as t
 
    It finds the install that stands and goes on with its preset and choices, asking none. It takes every
    repository's 1.0.0-beta.4 artifact from the channel into `~/.local/share/bmo/data/install/index`, deploys each
-   over the release you built, and keeps the channel for `bmo upgrade` and `bmo extension add`.
+   over the release you built, your own changes among them unless you held that service first (「If you changed the
+   source」), and keeps the channel for `bmo upgrade` and `bmo extension add`.
 
 3. **Let the checkouts under `~/bmo` go out of the machine's registry of checkouts,**
    `~/.local/share/bmo/data/testbed/checkouts.toml`. After step 2 it lists every repository twice, once under
@@ -198,6 +248,7 @@ channel="$(cat ~/.local/share/bmo/data/install/channel)"
 
    `bmo-testbed install --status --from "$channel"` marks it held, and `bmo upgrade` says it left it as it stands. A held
    service does not move to newer releases: bring your branch onto the next release yourself and deploy again.
+   `bmo-testbed upgrade --from "$channel" --dry-run` shows what an upgrade would move before you run it.
 
 6. **Back to the prebuilt release:** let it go, then upgrade, which deploys the channel's artifact over your build:
 
