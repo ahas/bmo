@@ -56,7 +56,7 @@ https://bmo.ahas.io/install.md 를 읽고 이 컴퓨터에 BMO를 설치해 줘.
 | 폴더 | 저장소 | 역할 |
 |---|---|---|
 | `base/chat` | [bmo-chat](https://github.com/ahas/bmo-chat) | 프로바이더와 리시버 사이의 채팅 프로토콜과 그 클라이언트 |
-| `base/text` | [bmo-text](https://github.com/ahas/bmo-text) | 방, 콘솔, 아티팩트가 읽는 방식대로 읽고 쓰는 마크다운과 텍스트 |
+| `base/text` | [bmo-text](https://github.com/ahas/bmo-text) | 대화방, 콘솔, 아티팩트가 읽는 방식대로 읽고 쓰는 마크다운과 텍스트 |
 | `base/ui` | [bmo-ui](https://github.com/ahas/bmo-ui) | 콘솔의 Nuxt 레이어: 모든 화면을 이루는 토큰, 컴포넌트, 동작 |
 | `resources/persona` | [bmo-persona](https://github.com/ahas/bmo-persona) | 채팅 에이전트의 페르소나 레이어와 설정집 |
 | `resources/skills` | [bmo-skills](https://github.com/ahas/bmo-skills) | 워커가 받는 스킬과, 그것을 건네주는 배치 도구 |
@@ -80,8 +80,8 @@ https://bmo.ahas.io/install.md 를 읽고 이 컴퓨터에 BMO를 설치해 줘.
 | `services/note` | [bmo-note](https://github.com/ahas/bmo-note) | BlockSuite 편집기 기반 노트, AFFiNE의 포크 |
 | `services/pipeline` | [bmo-pipeline](https://github.com/ahas/bmo-pipeline) | 잡 파이프라인: 각 잡을 단계별로 진행시키는, agency 서버 옆의 프로그램 |
 | `services/pocket` | [bmo-pocket](https://github.com/ahas/bmo-pocket) | 도구 호스트, 도구 목록, 도구 SDK |
-| `services/project` | [bmo-project](https://github.com/ahas/bmo-project) | 일 하나를 이어 가는 공간: 링크, 목표, 이슈, 워커, 대기열, 방 |
-| `services/receiver` | [bmo-receiver](https://github.com/ahas/bmo-receiver) | 채팅 리시버: 방, 규칙, 대화 창, 턴, 깨우기 |
+| `services/project` | [bmo-project](https://github.com/ahas/bmo-project) | 일 하나를 이어 가는 공간: 링크, 목표, 이슈, 워커, 대기열, 대화방 |
+| `services/receiver` | [bmo-receiver](https://github.com/ahas/bmo-receiver) | 채팅 리시버: 대화방, 규칙, 대화 창, 턴, 깨우기 |
 | `services/remote` | [bmo-remote](https://github.com/ahas/bmo-remote) | 콘솔 뒤의 터미널 세션과 원격 데스크톱 |
 | `services/research` | [bmo-research](https://github.com/ahas/bmo-research) | 문서로 남는 리서치 |
 | `services/review` | [bmo-review](https://github.com/ahas/bmo-review) | 등록된 체크아웃에 대한 코드 리뷰 |
