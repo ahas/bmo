@@ -58,7 +58,7 @@ https://bmo.ahas.io/install.md を読んで、このマシンに BMO をイン�
 | `base/chat` | [bmo-chat](https://github.com/ahas/bmo-chat) | プロバイダーとレシーバーの間のチャットプロトコルとそのクライアント |
 | `base/text` | [bmo-text](https://github.com/ahas/bmo-text) | ルーム、コンソール、アーティファクトが読むとおりに読み書きする Markdown とテキスト |
 | `base/ui` | [bmo-ui](https://github.com/ahas/bmo-ui) | コンソールの Nuxt レイヤー：すべての画面を形づくるトークン、コンポーネント、振る舞い |
-| `resources/persona` | [bmo-persona](https://github.com/ahas/bmo-persona) | 任意で追加するチャットエージェントのペルソナ層と設定資料（`bmo install --add bmo-persona`） |
+| `resources/persona` | [bmo-persona](https://github.com/ahas/bmo-persona) | 任意で追加するチャットエージェントのペルソナ層と設定資料（`bmo extension add bmo-persona`） |
 | `resources/skills` | [bmo-skills](https://github.com/ahas/bmo-skills) | ワーカーに渡すスキルと、それを配置する道具 |
 | `services/agency` | [bmo-agency](https://github.com/ahas/bmo-agency) | エージェントセッションの供給、配置、進行、終了と協働者プール |
 | `services/arbiter` | [bmo-arbiter](https://github.com/ahas/bmo-arbiter) | エンジンがカードを共有する GPU ノードのカード調停役 |

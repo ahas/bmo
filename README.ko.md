@@ -58,7 +58,7 @@ https://bmo.ahas.io/install.md 를 읽고 이 컴퓨터에 BMO를 설치해 줘.
 | `base/chat` | [bmo-chat](https://github.com/ahas/bmo-chat) | 프로바이더와 리시버 사이의 채팅 프로토콜과 그 클라이언트 |
 | `base/text` | [bmo-text](https://github.com/ahas/bmo-text) | 대화방, 콘솔, 아티팩트가 읽는 방식대로 읽고 쓰는 마크다운과 텍스트 |
 | `base/ui` | [bmo-ui](https://github.com/ahas/bmo-ui) | 콘솔의 Nuxt 레이어: 모든 화면을 이루는 토큰, 컴포넌트, 동작 |
-| `resources/persona` | [bmo-persona](https://github.com/ahas/bmo-persona) | 선택으로 더하는 채팅 에이전트의 페르소나 레이어와 설정집(`bmo install --add bmo-persona`) |
+| `resources/persona` | [bmo-persona](https://github.com/ahas/bmo-persona) | 선택으로 더하는 채팅 에이전트의 페르소나 레이어와 설정집(`bmo extension add bmo-persona`) |
 | `resources/skills` | [bmo-skills](https://github.com/ahas/bmo-skills) | 워커가 받는 스킬과, 그것을 건네주는 배치 도구 |
 | `services/agency` | [bmo-agency](https://github.com/ahas/bmo-agency) | 에이전트 세션의 공급, 배치, 진행, 종료와 협업자 풀 |
 | `services/arbiter` | [bmo-arbiter](https://github.com/ahas/bmo-arbiter) | 엔진들이 카드를 나눠 쓰는 GPU 노드의 카드 중재자 |
