@@ -13,7 +13,7 @@ flowchart TB
     transport["bmo-app-transport"]
   end
   subgraph resources["resources/ — content, runs nothing"]
-    persona["persona"]
+    persona["persona (optional)"]
     skills["skills"]
   end
   subgraph services["services/ — one service each"]
@@ -35,7 +35,7 @@ flowchart TB
   services -. "HTTP API · events · client · command" .-> services
   receiver -- "serves" --> tool
   agency -- "reads" --> skills
-  gate -- "reads" --> persona
+  gate -. "reads, where added" .-> persona
 ```
 
 A unit reaches another only through what that unit publishes: its HTTP API, events, published client or
@@ -63,9 +63,9 @@ Nine services every BMO runs. Everything else plugs in and can be left out, stoo
 - Core services may know one another, and a plugged service may know the core.
 - The core names no plugged service and no kind of one, in code or in settings.
 - Plugged services do not know one another. `bmo-project` is a plugged service.
-- `bmo-cli` and `bmo-testbed` install and deploy the set, and `bmo-persona` is content; none of the three is
-  counted as a core service.
-- The `core` preset (`presets.toml`) installs the nine, with `bmo-cli`, `bmo-testbed` and `bmo-persona`.
+- `bmo-cli` and `bmo-testbed` install and deploy the set; neither is counted as a core service.
+- The `core` preset (`presets.toml`) installs the nine, with `bmo-cli` and `bmo-testbed`.
+- `bmo-persona` is content that no preset holds; it is added by name once a supervisor is registered.
 
 ## A turn
 

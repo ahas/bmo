@@ -58,7 +58,7 @@ bmo install --nightly
 | `base/chat` | [bmo-chat](https://github.com/ahas/bmo-chat) | 提供方与接收方之间的聊天协议及其客户端 |
 | `base/text` | [bmo-text](https://github.com/ahas/bmo-text) | 按房间、控制台和制品的读法来读写的 Markdown 与文本 |
 | `base/ui` | [bmo-ui](https://github.com/ahas/bmo-ui) | 控制台的 Nuxt 层：构成每个界面的设计令牌、组件与行为 |
-| `resources/persona` | [bmo-persona](https://github.com/ahas/bmo-persona) | 聊天智能体的人设层与设定集 |
+| `resources/persona` | [bmo-persona](https://github.com/ahas/bmo-persona) | 可选添加的聊天智能体人设层与设定集（`bmo install --add bmo-persona`） |
 | `resources/skills` | [bmo-skills](https://github.com/ahas/bmo-skills) | 交给工作者的技能，以及分发它们的放置工具 |
 | `services/agency` | [bmo-agency](https://github.com/ahas/bmo-agency) | 智能体会话的供给、放置、推进与结束，以及协作者池 |
 | `services/arbiter` | [bmo-arbiter](https://github.com/ahas/bmo-arbiter) | 多个引擎共享显卡的 GPU 节点的显卡仲裁 |

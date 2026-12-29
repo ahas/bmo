@@ -73,7 +73,8 @@ PostgreSQL role for this user, lingering so the services run without a login, Li
 Claude Code where it is missing, and Google Chrome where no browser stands. What they cannot bring is what only
 a person can do and what a build from source needs:
 
-- **Claude Code signed in**, once, by the person: `claude`, then `/login`. Nothing else on the machine can do it.
+- **A model provider connected**, such as a Claude account only the person can sign in to. The install ends without
+  one; it is connected when the supervisor is made (step 7).
 - **Building the set from its source instead of from a channel** — a `bmo-testbed install` with no `--from` —
   needs the compilers too, and the install's `needs:` lines name each with its own command: Rust through
   `curl https://sh.rustup.rs -sSf | sh`, Bun through `curl -fsSL https://bun.sh/install | bash` (it is looked for
@@ -127,11 +128,7 @@ has as a question (`?`). On its way it:
   stands;
 - runs the install until it ends or waits for a value, then adds each extension.
 
-Where it stops at a question, the guided install has nothing more to read and ends; step 5 gives the values. Where
-it stops because the first chat agent cannot answer, Claude Code is not signed in for this user: ask the person to
-sign it in (in Claude Code they type `! claude` in the prompt and sign in with `/login`, the one step only they can
-do), then run `bmo install --nightly` again with nothing piped to it: it goes on with the install chosen the first
-time and asks no question of it again.
+Where it stops at a question, the guided install has nothing more to read and ends; step 5 gives the values.
 
 ## 5. Give the values only the person has
 
@@ -179,7 +176,6 @@ a secret. The inputs an install asks for are these; each line's `detail` says th
 | `web.owner-name`, `web.owner-password` | The name and password the person signs in to the console with; they choose both |
 | `web.public-address` | The console's address as the person will open it; `http://127.0.0.1:3210/bmo/` unless they put it behind a domain |
 | `web.listen-host` | The address the console listens on. Never asked: it stands at `127.0.0.1`, and only a reverse proxy standing on another host needs it given with `--set` as the address that proxy reaches this machine at |
-| `persona.owner-name` | What BMO calls the person in conversation |
 | `receiver.owner-sender`, `receiver.language` | The person's own id on their chat service, and the language BMO answers them in |
 | `telegram.bot`, `telegram.owner-id` | Telegram: the bot's token from @BotFather, and the person's numeric Telegram id |
 | `discord.bot`, `discord.owner-id`, `discord.owner-channel` | Discord: the bot's token, the person's id and the channel of their direct messages with the bot |
@@ -203,10 +199,10 @@ with the install chosen the first time, the extensions picked then among it, and
 5. Makes the tokens, the PostgreSQL databases and every settings file, and the console features file that leaves
    out what the install does not hold.
 6. Puts each repository's release live, one at a time, in the install's order, through the testbed's deployment,
-   and runs its after-steps: the first console account, the first chat agent and the general lessons its empty
-   brain starts from, the owner's room.
-7. Asks every service's health and runs the repositories' own verifications, among them a test message into the
-   person's own room.
+   and runs its after-steps, the first console account among them.
+7. Asks every service's health and runs the repositories' own verifications.
+
+It makes no supervisor, the agent the person talks to. Step 7 below does.
 
 ## 6. Verify
 
@@ -220,21 +216,68 @@ Every line must be `ok`. Then check by hand what a person would see:
 
 - Open the console's address (the `done` line's `next`) with `curl -fsS -o /dev/null -w '%{http_code}\n' <address>login`;
   it answers 200.
-- The verification lines `verify:bmo-receiver:…` passed: a test message stands in the person's own room.
 - For All-in-one, the `verify:…:proxy` lines passed: the install writes the web paths of the face and the script
   studio as files under the data root's `proxy/` folder, and the machine's nginx includes them once. Where the line
   failed, ask the person to let you use root (「Getting root once」), add `include <data root>/proxy/*.conf;` inside
   the nginx server block that serves the console's address, check it with `sudo nginx -t`, reload nginx with
   `sudo systemctl reload nginx` and run the install again.
-- For the chat service, the verification line of `bmo-telegram` or `bmo-discord` passed. Ask the person to send
-  their bot one message and check that BMO answers.
+- For the chat service, the verification line of `bmo-telegram` or `bmo-discord` passed.
 
-## 7. Report to the person
+## 7. Make the supervisor
+
+The supervisor is the person's own assistant. It has a name, a model and, if they want one, a persona. The person
+may make it themselves: on the first sign-in the console's start guide asks for a name and picture, a model and a
+persona, lets them hear a greeting, and opens the first conversation. Where they would rather do that, tell them so
+and go on to step 8.
+
+Where they want you to make it, ask these in one message:
+
+- the name it goes by;
+- the model it answers on, from the providers connected below;
+- its persona: none, which is plain and polite and is the default, or a few lines of their own on how it should
+  behave and talk.
+
+A supervisor answers only on a model provider that is connected. From this shell you can connect Claude Code
+(`claude-code`); every other provider's key is entered on the console, where the start guide connects it, so leave
+the supervisor to the console where the person wants one of those. For Claude Code the person signs in once, which
+only they can do: they run `claude` on this machine and type `/login` (in Claude Code they type `! claude` in the
+prompt). Then give that login to their account, since a login no account owns answers nobody:
+
+```sh
+bmo agent --account-add owner --path "$HOME/.claude" --kind directory --owner <account number>
+```
+
+The first console account of a new install is number 1. `bmo agent` lists the logins and which providers are on.
+The model is one the provider serves, such as `claude-sonnet-5` or `claude-opus-5`.
+
+Write a persona of their own into a temporary file and pass it with `--persona-file`; leave the flag out for none.
+Let them hear the choice first:
+
+```sh
+bmo supervisor greet --label "<name>" --provider <provider> --model <model> --language <their language code>
+```
+
+It prints the one line the supervisor would greet them with and keeps nothing. Show it to them, change what they
+want changed and greet again. Once they are content, make it, with the same flags and without `--language`:
+
+```sh
+bmo supervisor add --label "<name>" --provider <provider> --model <model>
+```
+
+It belongs to the platform's one administrator, the first console account, and the greeting goes out on that
+account's login. Where the install has several administrators, none, or is standalone, add `--owner <account number>`
+to both commands. Delete the persona file afterwards. What was chosen can be changed later in the supervisor's
+settings on the console.
+
+With a chat service, ask the person to send their bot one message now and check that BMO answers.
+
+## 8. Report to the person
 
 Tell them, in their language and in a few lines:
 
 - the console's address and the name they sign in with (never the password);
 - the install chosen and the chat service;
+- the supervisor made, by name, or that the console's start guide makes it on their first sign-in;
 - that `bmo` lists BMO's commands, `bmo extension list` the extensions they can add and `bmo upgrade` moves BMO to
   the channel's newest;
 - anything left for later that the install named, such as a part that needs a domain or a GPU.

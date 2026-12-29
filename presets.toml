@@ -6,6 +6,7 @@
 presets = 1
 
 # The base libraries and the content sets, checked out for the services that build against them or read them.
+# No preset holds bmo-persona: it is added by name, once a supervisor is registered.
 [[repository]]
 name = "bmo-chat"
 folder = "base/chat"
@@ -220,7 +221,7 @@ name = "jake"
 folder = "services/jake"
 url = "https://github.com/ahas/jake.git"
 
-# The nine core services (STRUCTURE.md, 「The core」), the two verbs that install and deploy them and the persona.
+# The nine core services (STRUCTURE.md, 「The core」) and the two verbs that install and deploy them.
 [preset.core]
 summary = "The core alone: the console, rooms, agents, memory, jobs, the gate, secrets and the tool host."
 clone = ["bmo-chat", "bmo-text", "bmo-ui", "bmo-app-sdk", "bmo-skills"]
@@ -236,7 +237,6 @@ units = [
   "bmo-pipeline",
   "bmo-receiver",
   "bmo-gate",
-  "bmo-persona",
 ]
 features = []
 
@@ -280,7 +280,6 @@ units = [
   "bmo-pipeline",
   "bmo-receiver",
   "bmo-gate",
-  "bmo-persona",
   "bmo-explorer",
   "bmo-telegram",
   "bmo-discord",

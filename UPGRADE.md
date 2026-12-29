@@ -35,6 +35,22 @@ Two files are written again on every install: the console's features file under 
 Each service's deployment takes the backup its repository declares before the new release goes live. Where you
 keep backups of the data root and the databases yourself, take one before you start.
 
+## Supervisors, personas and memory
+
+An upgrade changes no supervisor already registered, its persona, its rooms or its memory, and the persona values
+in `env/persona.toml` are kept. The start guide asks no one to make a supervisor where one stands.
+
+Releases after 1.0.0-beta.4, the nightly channel among them, hold `bmo-persona` in no preset. An install made
+before keeps what it injected, but an upgrade no longer moves that repository. To go on receiving its updates, add it
+to the install by name once:
+
+```sh
+# a package install
+bmo extension add bmo-persona
+# an install from source
+bmo-testbed install --add bmo-persona --index ~/bmo
+```
+
 ## If you changed the source
 
 Read this first where any repository of your install carries commits of your own. An upgrade puts the 1.0.0-beta.4
