@@ -234,8 +234,8 @@ Where they want you to make it, ask these in one message:
 
 - the name it goes by;
 - the model it answers on, from the providers connected below;
-- its persona: none, which is plain and polite and is the default, or a few lines of their own on how it should
-  behave and talk.
+- its persona: none, which is plain and polite and is the default, a few lines of their own on how it should
+  behave and talk, or one from the public plugin lists.
 
 A supervisor answers only on a model provider that is connected. From this shell you can connect Claude Code
 (`claude-code`); every other provider's key is entered on the console, where the start guide connects it, so leave
@@ -249,6 +249,21 @@ bmo agent --account-add owner --path "$HOME/.claude" --kind directory --owner <a
 
 The first console account of a new install is number 1. `bmo agent` lists the logins and which providers are on.
 The model is one the provider serves, such as `claude-sonnet-5` or `claude-opus-5`.
+
+Where they want a persona from the public lists, show them what the lists hold, popular first (`--sort newest` or
+`--sort name` for another order, `--search <words>` to narrow), then what the one they pick holds, and add it at
+the commit shown:
+
+```sh
+bmo supervisor persona list
+bmo supervisor persona show <owner>/<name>
+bmo supervisor persona add <owner>/<name> --commit <commit shown> --provider <provider> --model <model>
+```
+
+`add` installs it only past a review, on the model named where no supervisor stands, and prints the name of each
+persona it holds. Pass the one they want with `--persona-item <name>` to `greet` and `add` below, in place of
+`--persona-file`. Where the lists are not read or the review refuses it, tell them why and go on with a persona of
+their own or none.
 
 Write a persona of their own into a temporary file and pass it with `--persona-file`; leave the flag out for none.
 Let them hear the choice first:
