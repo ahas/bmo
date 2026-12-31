@@ -55,7 +55,7 @@ Run each check; what to do where it fails stands beside it.
 | Disk | `df -BG --output=avail "$HOME"` shows 20 GB or more | The releases need the room; ask the person to free some or pick another machine |
 | CPU features | `grep -qw avx2 /proc/cpuinfo && echo holds-avx2` | BMO builds and runs on any x86-64 CPU and asks no AVX, AVX2 or later feature of the machine. Where a build ends on `Illegal instruction` with `CPU lacks AVX support`, a prebuilt native module assumed a feature this CPU lacks: move that module off the version that assumes it. The install's own `machine:cpu` line names what the machine holds, and a `cpu:…` line fails only where a repository's declaration says it needs the feature |
 | Root for packages | `sudo -n true` | See 「Getting root once」 |
-| The package host reachable | `curl -fsS -o /dev/null https://pkg.ahas.io/apt/dists/nightly/InRelease` | Where the network is down, say so |
+| The package host reachable | `curl -fsS -o /dev/null https://pkg.ahas.io/apt/dists/nightly/InRelease` | Where `curl` is not found, run this check after step 3's first command, which installs it. Where the network is down, say so |
 
 ### Getting root once
 
@@ -92,6 +92,8 @@ Add BMO's APT repository with its signing key, then install the `bmo` package, w
 the set runs on (PostgreSQL, Redis, ffmpeg, Python 3.11 and the rest):
 
 ```sh
+command -v curl > /dev/null && test -e /etc/ssl/certs/ca-certificates.crt \
+  || { sudo apt-get update && sudo apt-get install -y curl ca-certificates; }
 test -f /usr/share/keyrings/bmo.gpg \
   || curl -fsSL https://pkg.ahas.io/apt/bmo.gpg | sudo tee /usr/share/keyrings/bmo.gpg > /dev/null
 test -f /etc/apt/sources.list.d/bmo.list \
