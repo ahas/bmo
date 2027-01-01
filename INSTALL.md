@@ -73,6 +73,20 @@ PostgreSQL role for this user, lingering so the services run without a login, Li
 Claude Code where it is missing, and Google Chrome where no browser stands. What they cannot bring is what only
 a person can do and what a build from source needs:
 
+- **The heavy programs**, which only some features use. The install goes on without them, says on a `✓` line
+  what rests, and gives the command that turns it on:
+
+  | Rests | Until | Turned on by |
+  |---|---|---|
+  | Opening and changing office files in the console | Docker answers this user | `sudo apt-get install -y docker.io && sudo usermod -aG docker "$USER" && sudo systemctl restart "user@$(id -u).service" && systemctl --user restart bmo-artifact-office.service` |
+  | Reading Word, Excel, PowerPoint and Hangul files | LibreOffice is installed | `sudo apt-get install -y libreoffice-core libreoffice-writer libreoffice-calc libreoffice-impress` |
+  | Reading HWP and HWPX files | The Hangul filter is installed | `sudo apt-get install -y libreoffice-h2orestart default-jre-headless` |
+  | The face on another screen and the voice's script studio | The machine's nginx includes the proxy files | Step 6 |
+
+  The command for Docker restarts this user's service manager, so every user service of theirs restarts with it.
+- **A service that needs what the machine may not have** can be left for later (step 5): the voice (a machine
+  with an NVIDIA card), the remote machine hub (`jake`: a domain and a web server), the remote desktop (a GNOME
+  desktop) and the two chat services (their bot tokens). `bmo extension add <name>` turns one on.
 - **A model provider connected**, such as a Claude account only the person can sign in to. The install ends without
   one; it is connected when the supervisor is made (step 7).
 - **Building the set from its source instead of from a channel** — a `bmo-testbed install` with no `--from` —
@@ -107,7 +121,7 @@ sudo apt-get install -y bmo
 
 The guided install, `bmo install --nightly`, does what only root makes and what no system package carries, then
 lays the install down from the nightly channel and keeps that channel for later upgrades and extensions. It reads
-its answers from standard input, one line each: the install (`1` Basic, `2` All-in-one, `3` Custom); for Custom,
+which install to make from standard input, one line each: the install (`1` Basic, `2` All-in-one, `3` Custom); for Custom,
 the extensions separated by spaces; and for Basic and Custom, the chat service (`1` the console only, `2` Telegram,
 `3` Discord). For Basic with Telegram:
 
@@ -121,6 +135,9 @@ For Custom with research and notes, and Discord:
 printf '%s\n' 3 'bmo-research bmo-note' 3 | bmo install --nightly
 ```
 
+Only these choices are piped. A value only the person has, such as the console's name and password, is never
+read from a pipe: a line beyond the choices is left unread, and step 5 gives each value with `--set`.
+
 It prints each step as a check (`✓`) or a cross (`✗`) with the next thing to do under it, and a value only the person
 has as a question (`?`). On its way it:
 
@@ -130,7 +147,9 @@ has as a question (`?`). On its way it:
   stands;
 - runs the install until it ends or waits for a value, then adds each extension.
 
-Where it stops at a question, the guided install has nothing more to read and ends; step 5 gives the values.
+Where a value is needed, it names each one with its `--set` command, and with its `--later` command where the
+service may be left for later, then ends with code 3; step 5 gives them. Where the input ends before a choice was
+given, it says which answer it waits for and ends with code 3.
 
 ## 5. Give the values only the person has
 
@@ -154,9 +173,9 @@ JSON line, `step`, `status`, `detail` and `next`; read every line and act on its
 
 | Status | What you do |
 |---|---|
-| `ok` | Nothing; it is done |
+| `ok` | Nothing; it is done. One whose `next` holds a command says what rests until that command is run: tell the person (step 8). The `done` line's `next` is the console's address |
 | `planned` | A settings file waiting for a file a service makes once it runs; it is written later in the same run |
-| `needs-input` | A value only the person has. `detail` says what it is and where they find it; the step is `input:<name>`. Gather every `needs-input` of the run, ask the person for all of them in one message, and keep each as below |
+| `needs-input` | A value only the person has. `detail` says what it is and where they find it; the step is `input:<name>`. Gather every `needs-input` of the run, ask the person for all of them in one message, and keep each as below. One carrying `later` belongs to a service that may be left for later |
 | `failed` | `detail` says what went wrong and `next` what to do. Mend it, then run the install again |
 
 The run stops at the end of a stage where a step failed or waits for input, and the last line, `done`, says how it
@@ -170,22 +189,37 @@ Write the value into a temporary file with your file-writing tool, then:
 "$installer" install --set <name> --from "$channel" < /path/to/the-temporary-file && rm /path/to/the-temporary-file
 ```
 
-The value is kept where the repository's declaration says, in the secret store (`~/.local/share/bmo/data/env/`) for
-a secret. The inputs an install asks for are these; each line's `detail` says the rest:
+`--set` is the only road a value takes here. An empty value, or one that breaks the input's rule, is refused with
+that rule and exit code 2, and nothing is written: ask the person again. The value is kept where the repository's
+declaration says, in the secret store (`~/.local/share/bmo/data/env/`) for a secret. The inputs are these; each
+line's `detail` says the rest:
 
 | Input | What it is |
 |---|---|
-| `web.owner-name`, `web.owner-password` | The name and password the person signs in to the console with; they choose both |
+| `web.owner-name`, `web.owner-password` | The name and password the person signs in to the console with; they choose both. The name is 1 to 254 characters on one line, the password 8 to 200 characters |
 | `web.public-address` | The console's address as the person will open it; `http://127.0.0.1:3210/bmo/` unless they put it behind a domain |
 | `web.listen-host` | The address the console listens on. Never asked: it stands at `127.0.0.1`, and only a reverse proxy standing on another host needs it given with `--set` as the address that proxy reaches this machine at |
-| `receiver.owner-sender`, `receiver.language` | The person's own id on their chat service, and the language BMO answers them in |
-| `telegram.bot`, `telegram.owner-id` | Telegram: the bot's token from @BotFather, and the person's numeric Telegram id |
-| `discord.bot`, `discord.owner-id`, `discord.owner-channel` | Discord: the bot's token, the person's id and the channel of their direct messages with the bot |
-| `voice.*`, `eye.*`, `jake.*` | All-in-one only: the voice node, a Hugging Face sign-in, a vision key; the remote machine hub's public name, the HTTPS address its agent downloads are served at and the folder they are published into. None has a default: every address is the person's own deployment's |
+| `receiver.owner-sender`, `receiver.language` | The person's own id on their chat service, and the language BMO answers them in. Never asked: they stand at `0` and `en` until given with `--set` |
+| `telegram.bot`, `telegram.api-id`, `telegram.api-hash` | Telegram: the bot's token from @BotFather, and the id and hash of a Telegram app from https://my.telegram.org |
+| `discord.bot` | Discord: the bot's token |
+| `voice.node-ssh`, `jake.public-name`, `jake.download-address`, `jake.publish-folder`, `remote.desktop-password` | All-in-one only: the SSH login of a machine with an NVIDIA card, the remote machine hub's public name, the HTTPS address its agent downloads are served at, the folder they are published into and the GNOME remote login's password. None has a default: every address is the person's own deployment's |
 
 Never invent a value. Where the person does not know one, tell them where `detail` says it is found.
 
-Once every value is kept, run `bmo install --nightly` again with nothing piped to it: it goes on where it stopped
+### Leaving a service for later
+
+Where the person has no value for a service yet, or the machine cannot run it, leave it out:
+
+```sh
+"$installer" install --later <repository> --from "$channel"
+```
+
+Only a repository the chosen install brings, that is not live yet and whose declaration allows it can be left:
+`bmo-voice`, `jake`, `bmo-remote`, `bmo-telegram` and `bmo-discord` in All-in-one. One whose required program is
+missing is left by itself, on a line saying why. A left service is not deployed, checked or upgraded until
+`bmo extension add <repository>` adds it.
+
+Once every value is kept or its service left, run `bmo install --nightly` again with nothing piped to it: it goes on where it stopped
 with the install chosen the first time, the extensions picked then among it, and asks no question of them again.
 
 ### What the install does, in order
@@ -218,12 +252,12 @@ Every line must be `ok`. Then check by hand what a person would see:
 
 - Open the console's address (the `done` line's `next`) with `curl -fsS -o /dev/null -w '%{http_code}\n' <address>login`;
   it answers 200.
-- For All-in-one, the `verify:…:proxy` lines passed: the install writes the web paths of the face and the script
-  studio as files under the data root's `proxy/` folder, and the machine's nginx includes them once. Where the line
-  failed, ask the person to let you use root (「Getting root once」), add `include <data root>/proxy/*.conf;` inside
+- For All-in-one, the `verify:…:proxy` lines passed without resting: the install writes the web paths of the face
+  and the script studio as files under the data root's `proxy/` folder, and the machine's nginx includes them once.
+  Where such a line says what it checks rests, ask the person to let you use root (「Getting root once」), add `include <data root>/proxy/*.conf;` inside
   the nginx server block that serves the console's address, check it with `sudo nginx -t`, reload nginx with
   `sudo systemctl reload nginx` and run the install again.
-- For the chat service, the verification line of `bmo-telegram` or `bmo-discord` passed.
+- For a chat service not left for later, the verification line of `bmo-telegram` or `bmo-discord` passed.
 
 ## 7. Make the supervisor
 
@@ -297,7 +331,7 @@ Tell them, in their language and in a few lines:
 - the supervisor made, by name, or that the console's start guide makes it on their first sign-in;
 - that `bmo` lists BMO's commands, `bmo extension list` the extensions they can add and `bmo upgrade` moves BMO to
   the channel's newest;
-- anything left for later that the install named, such as a part that needs a domain or a GPU.
+- what rests and which services were left for later, each with the command that turns it on.
 
 ## What the install keeps true
 
@@ -355,7 +389,9 @@ These hold for every install, and a program that packages BMO for one person's c
 |---|---|
 | `apt-get` cannot find `bmo` | The APT source of step 3 is missing or `apt-get update` did not run: add it and update again |
 | `clone:…` failed | No network, or the channel does not carry that repository's artifact yet: say so to the person |
-| `needs:…` failed | Install the program its `detail` names, then rerun |
+| `needs:…` failed | Its `detail` says what the program is for and `next` the command or package that brings it: run or install that, then rerun |
+| `--set` refused (exit code 2) | The value is empty or breaks the input's rule, which the refusal states: ask the person again |
+| The guided install ends with code 3 | It waits for an answer or a value and names each, with its command where it is a value (step 5) |
 | `cpu:…` failed | A repository declared a CPU feature this machine lacks. Read its `detail`: the set asks no feature of its own, so the declaration or the machine is what changed |
 | `builds-against:…` failed | The repository builds against a checkout that is not there. Its `detail` names the manifest, the path as it is written and where the build looks; clone what it reads there, or add it to the preset's `clone` list, then rerun |
 | `port:…` failed | Another program listens on that port: find it with `ss -ltnp 'sport = :<port>'` and tell the person which program it is before stopping anything |
